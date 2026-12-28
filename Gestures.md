@@ -1,6 +1,8 @@
-# EdgeFlow for Windows | Mac and iPad gestures
+# EdgeFlow gesture guide for Windows Precision Touchpads
 
-Run EdgeFlow.exe and choose Gesture Guide. Watch all plays all 46 demos, including optional assignments. The guide illustrates the original combined profile. Your live settings remain in the native app.
+[Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip) or follow the [three-finger drag setup](README.md#how-to-set-up-three-finger-drag-on-windows).
+
+Run **EdgeFlow.exe** and choose **Gesture Guide**. Select **Watch all** to see 46 demos, including optional assignments. The guide illustrates the original combined profile. Your live settings remain in the native app.
 
 Choose a profile, then select a zone or gesture on the touchpad map. Edit its action on the right. Changes save automatically. Open Settings to change slide speed, zone sizes, startup, full-screen behavior or click requirements. Select Back to editor to return.
 

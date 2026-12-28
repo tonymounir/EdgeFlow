@@ -1,28 +1,49 @@
-# EdgeFlow
+# EdgeFlow — Custom touchpad gestures for Windows
+
+EdgeFlow is a free, open-source Windows Precision Touchpad utility. Use Mac-style three-finger drag to move windows, slide along the touchpad edges to change volume and screen brightness, or assign shortcuts to individual apps.
+
+**[Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip)** · [Release notes and SHA-256 checksums](https://github.com/tonymounir/EdgeFlow/releases) · [Touchpad gesture guide](Gestures.md)
 
 Developed and maintained by [Tony Mounir](https://github.com/tonymounir).
 
-Customize a Windows Precision Touchpad with edge controls, corner actions and multi-finger gestures. EdgeFlow runs in the system tray and includes a native Windows dashboard with live touch feedback.
+## How to set up three-finger drag on Windows
 
-**[Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip)** · [All releases and checksums](https://github.com/tonymounir/EdgeFlow/releases) · [Gesture guide](Gestures.md)
+1. Extract the ZIP to a folder you plan to keep and run **EdgeFlow.exe** as a standard user. The current build is unsigned, so Windows may show a warning. Only run a copy you trust.
+2. In Windows **Touchpad** settings, set **Three-finger gestures → Swipes** to **Nothing**. This prevents Windows from switching apps while you drag.
+3. In EdgeFlow, select either movement cell in the **3 fingers** row and enable **Three-finger drag in all apps**.
+4. Place the pointer over a window’s title bar and move three fingers together to drag it. Try the same gesture over text to select it.
 
-## Get started
+Close the dashboard to keep gestures running in the system tray. Launch EdgeFlow again to reopen it. Open **Gesture Guide** for 46 animated examples.
 
-1. Download the Windows ZIP above and extract it to a folder you intend to keep. The green Code button on GitHub downloads source files.
-2. Run **EdgeFlow.exe** as a standard user. This is an unsigned community build. Windows may show a warning. Only run a copy you trust.
-3. Select a zone on the map or open **Gesture Guide** for animated examples. Close the dashboard to keep gestures running. Launch EdgeFlow again to reopen it, or use the tray menu to quit.
-4. To enable a sample configuration, select **Import** and choose one of the included JSON files. Export your current settings first. Import replaces your mappings.
+## Touchpad edge controls and corner shortcuts
 
-EdgeFlow targets 64-bit Windows PCs with a Precision Touchpad. The number of fingers tracked depends on the device. Brightness control requires a supported built-in display. Windows may already handle certain gestures. See [gesture setup](Gestures.md) for how to avoid conflicts.
+These mappings come with the **Mac-and-iPad.json** profile. Select a zone on the touchpad map to change its action.
 
-## Choose a profile
+| Gesture | Action |
+| --- | --- |
+| Slide in from the left edge, then move up or down | Raise or lower the volume |
+| Slide in from the right edge, then move up or down | Adjust brightness on a supported built-in display |
+| Slide along the top edge | Switch windows |
+| Slide along the bottom edge | Scroll horizontally |
+| Tap the top-left or top-right corner | Show the desktop or open Task View |
+| Click the bottom-right corner once, twice or three times | Play or pause, skip ahead or go back a track |
+
+## Mac-style drag or iPad-style navigation
+
+Use **Export** to back up your settings before choosing **Import**. Importing one of the included profiles replaces your current mappings.
 
 | Profile | Three-finger movement | Other examples |
 | --- | --- | --- |
 | Mac-and-iPad.json | Drag windows or select text | Pinch for Start, spread for desktop, five-finger app switching |
 | iPad-navigation.json | Switch apps, open Start or search | Pause during an upward swipe for Task View |
 
-Both profiles include customizable edge controls for volume, brightness, window switching and scrolling. You can also set per-app gestures. The animated guide demonstrates optional assignments as well as profile defaults.
+Use **Add App** to customize gestures for a specific program. For example, the combined profile maps five-finger up and down swipes to browser history in Chrome, Edge and Firefox. [See all profile shortcuts](Gestures.md#combined-profile).
+
+## Compatibility and troubleshooting
+
+**Which touchpads work with EdgeFlow?** The Windows download requires an x64 PC with a Windows Precision Touchpad. The dashboard shows live contacts as orange dots. If the touchpad reports only four fingers, use a different gesture for five-finger actions.
+
+**Why does a swipe trigger two actions?** Windows and EdgeFlow can both respond to the same movement. Disable the overlapping Windows swipe or change the EdgeFlow assignment. [Compare gesture modes and Windows settings](Gestures.md#choose-a-mode).
 
 ## Local settings
 
