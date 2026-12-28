@@ -10,6 +10,7 @@
     active.setAttribute('aria-current', 'true')
     tour.querySelector('#chapter-title').textContent = active.querySelector('span').textContent
     demo.href = active.dataset.lesson
+    demo.textContent = demo.href.includes('/releases/') ? 'View release →' : 'Explore gestures →'
   }
   for (const a of tour.querySelectorAll('a[data-start]')) {
     a.addEventListener('click', e => {
