@@ -95,7 +95,9 @@ FILETYPE 0x1
          VALUE \"FileVersion\", \"{version}\"
          VALUE \"ProductVersion\", \"{version}\"
          VALUE \"OriginalFilename\", \"EdgeFlow.exe\"
-         VALUE \"LegalCopyright\", \"MIT License\"
+         VALUE \"CompanyName\", \"Tony Mounir\"
+         VALUE \"Comments\", \"Developed by Tony Mounir\"
+         VALUE \"LegalCopyright\", \"Copyright (c) 2026 Tony Mounir (EdgeFlow contributions)\"
          }} }}
          BLOCK \"VarFileInfo\" {{ VALUE \"Translation\", 0x409, 1200 }}
 }}",

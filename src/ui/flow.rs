@@ -328,11 +328,7 @@ unsafe fn paint_workspace(hwnd: HWND, dc: HDC) -> bool {
         dc,
         font,
         rc(p(76.), header / 2 + p(3.), p(290.), header / 2 + p(24.)),
-        if end < p(625.) {
-            "Touchpad gestures"
-        } else {
-            "Touchpad Intelligence & Gestures"
-        },
+        "Developed by Tony Mounir",
         faint(),
         DT_LEFT,
     );
