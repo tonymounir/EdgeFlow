@@ -1,15 +1,22 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bHC13f4K+eu3ZgP8+Zbm7F7nKs9cokkwUdxDNMzq53Q='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5uokJ8yhz1SH7FEnjfvyj69xigna9TsF11O/axKJD/E='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>EdgeFlow · Touchpad studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#162831;font:15px/1.5 "Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;border-radius:10px;padding:10px 14px;font-weight:550;text-align:left}button:hover{background:#e9f1f2}button:focus-visible,select:focus-visible{outline:3px solid #12ac99}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.035em}small,.muted{color:#596c77;font-size:13px}header,nav,.row,.split,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split,header,footer{justify-content:space-between}header{padding:16px 4%;background:#fff;border-bottom:1px solid #dce3e7}.logo{font-size:22px;font-weight:700;letter-spacing:-1px}.mark{width:34px;height:28px;background:#123943;border:3px solid #123943;border-radius:8px;box-shadow:inset 0 0 0 2px #68ead1;position:relative}.mark:after{content:"";position:absolute;background:#68ead1;width:7px;height:7px;bottom:4px;right:4px;border-radius:50%}nav button[aria-pressed=true],.primary{background:#103a40;color:white}.primary:hover{background:#19565d}main{width:92%;max-width:1190px;margin:28px auto 48px}.grid{display:grid;grid-template-columns:minmax(275px, .85fr) minmax(0,2fr);gap:22px;align-items:start;margin-top:20px}aside,article,.box{background:white;border:1px solid #dfe6e8;border-radius:20px;padding:18px;box-shadow:0 5px 15px #152b3505}aside{padding:10px}aside button{display:flex;width:100%;align-items:center;gap:12px;padding:10px 12px}aside button[aria-pressed=true]{background:#dbf6ef;color:#07584d}aside small{display:block;font-weight:400}aside b{width:32px;height:32px;background:#f0f4f5;display:grid;place-items:center;border-radius:9px;font-size:17px}aside button[aria-pressed=true] b{background:#107b6d;color:white}.label{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px;color:#537079}aside .label{padding:14px 12px 5px}article{position:sticky;top:12px;padding:0;overflow:hidden}.intro{padding:20px 24px 14px}.stage{margin:0 16px;border-radius:14px;background:radial-gradient(ellipse at top,#274c59,#102731 75%);color:#f4fffc;text-align:center;padding:16px 0 8px}.stage svg{display:block;width:100%;height:clamp(220px,32vh,350px)}.stage .label{color:#92e2d4}.stage strong{font-size:19px;display:block}.action{padding:15px 24px;min-height:92px}.action p{margin-top:4px;max-width:74ch}footer{border-top:1px solid #e4eaec;padding:12px 18px}.tag{display:inline-block;background:#e6f5f1;color:#09695b;border-radius:30px;font-size:12px;padding:5px 12px;font-weight:600}.track{background:#32525b;height:3px;margin:0 6%;overflow:hidden}.track i{display:block;background:#67ebcd;height:100%;width:0}.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:20px 0}.box{padding:22px}.box p{margin:9px 0;color:#435963}.box h3{font-size:17px}select,input[type=file]{max-width:100%;border:1px solid #cedadd;padding:8px;border-radius:9px;background:white}label{display:block;margin-top:12px}label select{display:block;width:100%;margin-top:5px}input{accent-color:#107b6d}a{color:#09695b}.hidden,[hidden]{display:none!important}#mobile{display:none}
 @media(max-width:760px){.grid{display:block}aside{display:none}#mobile{display:block;width:100%;margin-bottom:12px}header{gap:12px}nav{gap:2px}button{padding:10px;font-size:14px}main{margin-top:16px}.intro,.action,footer{padding:14px}.stage{margin:0 8px}.stage svg{height:215px}article{position:static}.stage strong{font-size:16px}}
-body{background:#151f2b;color:#f0f7fa}header,article,aside,.box,.stage,select,button,input{background-color:#222f3d;color:#f0f7fa;border-color:#405161}header{background:#1c2a34}small,.muted,.label,.box p,aside button small{color:#bacbd6}nav button[aria-pressed=true],.primary,aside button[aria-pressed=true]{background:#225657;color:#b8fff0}button:hover{background:#364855}a{color:#84e7db}footer{border-color:#405161}</style>
+body{background:#151f2b;color:#f0f7fa}header,article,aside,.box,.stage,select,button,input{background-color:#222f3d;color:#f0f7fa;border-color:#405161}header{background:#1c2a34}small,.muted,.label,.box p,aside button small{color:#bacbd6}nav button[aria-pressed=true],.primary,aside button[aria-pressed=true]{background:#225657;color:#b8fff0}button:hover{background:#364855}a{color:#84e7db}footer{border-color:#405161}
+.finder{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+#find{flex:1 1 220px;min-width:0;padding:11px 14px;border:1px solid #78969c;border-radius:12px;background:transparent;color:inherit;font:inherit}
+#find:focus-visible{outline:2px solid #3bb9ac;outline-offset:2px}
+#find::placeholder{color:inherit;opacity:.72}
+#matches{font-size:14px;font-variant-numeric:tabular-nums}
+</style>
 <header><div class="row logo"><span class="mark"></span>EdgeFlow</div><nav><button>Gesture guide</button><button>Profile editor</button><button>All settings</button></nav><span class="muted">Windows · Precision Touchpad</span></header>
 <main>
 <section><div class="split"><div><h1>Touchpad gestures</h1><p class="muted">Your setup and optional examples · Previews never control your PC</p></div><button class="primary" id="tour">▶ Watch all</button></div>
-<div class="grid"><aside></aside><div><select id="mobile" aria-label="Gesture"></select>
+<div class="finder" role="search"><input type="search" id="find" aria-label="Search gesture lessons" placeholder="Search gestures, e.g. three fingers, volume, PDF"><button id="clearFind" hidden>Clear</button><span id="matches" role="status"></span></div>
+<div class="grid" id="demos"><aside></aside><div><select id="mobile" aria-label="Gesture"></select>
 <article><div class="intro split"><div aria-live="polite"><div class="label" id="group"></div><h2 id="title"></h2></div><span class="tag" id="type"></span></div>
 <div class="stage"><div class="label" id="phase"></div><strong id="result"></strong>
 <svg viewBox="0 0 520 302" role="img" aria-label="Animated touchpad with one dot per finger">
@@ -95,7 +102,20 @@ const pages=all('main>section')
 let page=0,idx=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,tour=false,elapsed=0,last=performance.now()
 all('nav button').forEach((b,i)=>b.onclick=()=>{page=i;pages.forEach((p,k)=>p.hidden=k!==i);all('nav button').forEach((v,k)=>v.setAttribute('aria-pressed',i===k))})
 all('nav button')[0].click()
-let bucket
+const catalog=lessons.slice()
+const normalize=text=>text.toLowerCase().replace(/\b(one|two|three|four|five)\b/g,w=>String(['','one','two','three','four','five'].indexOf(w))).replace(/fingers/g,'finger').replace(/[-·]/g,' ')
+const index=catalog.map(a=>normalize([a.name,a.method,a.group,a.result,a.tip,a.source].join(' ')))
+function filterLessons(){
+ const terms=normalize($('#find').value).trim().split(/\s+/).filter(Boolean)
+ const previous=lessons[idx]
+ tour=false
+ lessons.splice(0,lessons.length,...catalog.filter((_,i)=>terms.every(term=>index[i].includes(term))))
+ $('#clearFind').hidden=!$('#find').value
+ $('#matches').textContent=lessons.length?lessons.length+' of '+catalog.length+' lessons':'No matches. Try drag, pinch or brightness.'
+ $('#demos').hidden=$('#tour').hidden=!lessons.length
+ $('aside').replaceChildren();$('#mobile').replaceChildren()
+ if(!lessons.length)return
+ let bucket
 lessons.forEach((a,i)=>{
  if(a.group!==lessons[i-1]?.group){
  $('aside').insertAdjacentHTML('beforeend','<div class="label">'+a.group+'</div>')
@@ -103,6 +123,10 @@ lessons.forEach((a,i)=>{
  let b=document.createElement('button');b.innerHTML='<b aria-hidden="true">'+a.icon+'</b><span>'+a.name+'<small>'+a.method+'</small></span>';b.onclick=()=>pick(i);$('aside').append(b)
  bucket.append(new Option(a.name+' · '+a.method,i))
 })
+pick(Math.max(0,lessons.indexOf(previous)))
+}
+$('#find').oninput=filterLessons
+$('#clearFind').onclick=()=>{$('#find').value='';filterLessons();$('#find').focus()}
 function pick(i){idx=(i+lessons.length)%lessons.length;elapsed=0
  const a=lessons[idx]
  for(let [k,s] of Object.entries({group:a.group,title:a.name,type:a.source,method:a.method,tip:a.tip,count:(idx+1)+' / '+lessons.length,result:a.result}))$('#'+k).textContent=s
@@ -111,7 +135,7 @@ function pick(i){idx=(i+lessons.length)%lessons.length;elapsed=0
  if(!playing)elapsed=2200
  draw(elapsed/4800);controls()
 }
-function controls(){scheduleGuide();$('#play').textContent=playing?'Ⅱ Pause':'▶ Play';$('#tour').textContent=tour?'■ End tour':'▶ Watch all'}
+function controls(){scheduleGuide();$('#play').textContent=playing?'Ⅱ Pause':'▶ Play';$('#tour').textContent=tour?'■ End tour':lessons.length===catalog.length?'▶ Watch all':'▶ Watch matches'}
 $('#mobile').onchange=e=>pick(+e.target.value)
 $('#prev').onclick=()=>pick(idx-1);$('#next').onclick=()=>pick(idx+1)
 $('#replay').onclick=()=>{playing=true;pick(idx)}
@@ -173,9 +197,9 @@ function draw(t){
  $('#phase').textContent=phase;$('#result').textContent=res;$('#zone').innerHTML=zone;$('#paths').innerHTML=paths;$('#dots').innerHTML=dots;$('.track i').style.width=t*100+'%'
 }
 let guidePending=false
-function scheduleGuide(){if(!guidePending&&playing&&page===0&&!document.hidden){guidePending=true;requestAnimationFrame(loop)}}
-function loop(now){guidePending=false;let dt=now-last;if(dt>32){last=now;if(playing&&page===0&&!document.hidden){elapsed+=Math.min(dt,100);if(elapsed>=4800){elapsed=0;if(tour){if(idx===lessons.length-1){tour=false;playing=false;elapsed=4100;controls()}else pick(idx+1)}}draw(elapsed/4800)}}scheduleGuide()}
-pick(0)
+function scheduleGuide(){if(lessons.length&&!guidePending&&playing&&page===0&&!document.hidden){guidePending=true;requestAnimationFrame(loop)}}
+function loop(now){guidePending=false;let dt=now-last;if(dt>32){last=now;if(lessons.length&&playing&&page===0&&!document.hidden){elapsed+=Math.min(dt,100);if(elapsed>=4800){elapsed=0;if(tour){if(idx===lessons.length-1){tour=false;playing=false;elapsed=4100;controls()}else pick(idx+1)}}draw(elapsed/4800)}}scheduleGuide()}
+filterLessons()
 let profile={"enabled":true,"activation":"slideIn","speed":"medium","edgeDepth":0.1,"cornerSize":0.15,"entryStrip":0.04,"sections":{"left":{"slide":"volume","clicks":[],"holdModifiers":false},"right":{"slide":"brightness","clicks":[],"holdModifiers":false},"top":{"slide":"tabs","clicks":[],"holdModifiers":false},"bottom":{"slide":"scroll","clicks":[],"holdModifiers":false,"reverse":true,"momentum":false},"topLeft":{"slide":"off","clicks":[{"do":"showDesktop"},{"do":"keys","value":"Ctrl+="},{"do":"keys","value":"Ctrl+0"}],"holdModifiers":false,"needsClick":false,"longPress":{"do":"keys","value":"Win+T"}},"topRight":{"slide":"off","clicks":[{"do":"taskView"},{"do":"notifications"}],"holdModifiers":false,"needsClick":false,"longPress":{"do":"keys","value":"Win+W"}},"bottomLeft":{"slide":"off","clicks":[{"do":"lock"}],"holdModifiers":false},"bottomRight":{"slide":"off","clicks":[{"do":"playPause"},{"do":"nextTrack"},{"do":"prevTrack"}],"holdModifiers":false,"longPress":{"do":"keys","value":"Win+A"}},"fourFingerPinch":{"clicks":[{"value":"Ctrl+Esc","do":"keys"}],"longPress":{"do":"taskView"}},"fourFingerSpread":{"clicks":[{"do":"showDesktop"}]},"fiveFingerLeftRight":{"slide":"tabs"},"fiveFingerUpDown":{"slide":"actions","clicks":[{"do":"keys","value":"Ctrl+Esc"},{"do":"keys","value":"Win+S"}]},"fiveFingerTap":{"clicks":[{"do":"keys","value":"Win+A"}]}},"threeFingerDrag":true,"edgePdfRotation":true,"apps":[{"app":"chrome","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}},{"app":"msedge","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}},{"app":"firefox","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}}]}
 const slides={off:'Nothing',volume:'Volume',brightness:'Brightness',tabs:'Switch windows',scroll:'Scroll',seek:'Seek media',zoom:'Zoom',tracks:'Change tracks',desktops:'Switch desktops'}
 const actions={none:'Nothing',start:'Start menu',taskView:'Task View',showDesktop:'Show desktop',notifications:'Notifications',mute:'Mute',playPause:'Play or pause',nextTrack:'Next track',prevTrack:'Previous track',screenshot:'Screenshot',lock:'Lock computer',windowLeft:'Left half',windowRight:'Right half',maximize:'Maximize or restore',minimize:'Minimize',nextScreen:'Next monitor',closeWindow:'Close window'}

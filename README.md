@@ -13,7 +13,9 @@ Developed and maintained by [Tony Mounir](https://github.com/tonymounir).
 3. In EdgeFlow, select either movement cell in the **3 fingers** row and enable **Three-finger drag in all apps**.
 4. Place the pointer over a window’s title bar and move three fingers together to drag it. Try the same gesture over text to select it.
 
-Close the dashboard to keep gestures running in the system tray. Launch EdgeFlow again to reopen it. Open **Gesture Guide** for 46 animated examples.
+Close the dashboard to keep gestures running in the system tray. Launch EdgeFlow again to reopen it. Open **Gesture Guide** and search for an action like “brightness” or a finger count like “three fingers”. Select **Watch matches** to play just those examples.
+
+[Browse all 46 gestures](Gesture-reference.md) · [Drag and drop](Gesture-reference.md#drag-and-drop) · [Browser history](Gesture-reference.md#browser-history) · [Media controls](Gesture-reference.md#play-or-pause) · [Split an edge](Gesture-reference.md#split-an-edge)
 
 ## Touchpad edge controls and corner shortcuts
 
@@ -38,6 +40,14 @@ Use **Export** to back up your settings before choosing **Import**. Importing on
 | iPad-navigation.json | Switch apps, open Start or search | Pause during an upward swipe for Task View |
 
 Use **Add App** to customize gestures for a specific program. For example, the combined profile maps five-finger up and down swipes to browser history in Chrome, Edge and Firefox. [See all profile shortcuts](Gestures.md#combined-profile).
+
+## What does EdgeFlow add to Windows touchpad settings?
+
+[Windows touchpad settings](https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows) let you customize three- and four-finger gestures. If you only want to switch desktops or open Task View, start there. EdgeFlow adds three-finger dragging, edge sliders, corner actions and different mappings for individual apps.
+
+**Can I use three-finger drag and iPad navigation together?** Choose one mode at a time. Both use the same three-finger movements. You can keep Windows four-finger desktop switching enabled with either mode.
+
+**How do I adjust the volume in smaller steps?** Hold **Ctrl + Shift** while sliding along the volume edge. The same shortcut gives finer brightness control.
 
 ## Compatibility and troubleshooting
 
