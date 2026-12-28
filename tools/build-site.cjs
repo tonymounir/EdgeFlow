@@ -23,10 +23,10 @@ const page=(file,title,description,body)=>{
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${description}">
 <link rel="canonical" href="${link}"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="site.css">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${link}"><meta property="og:type" content="website">
+<meta property="og:image" content="${url}media/cover.png"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${link}"><meta property="og:type" content="website">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',url:link,description,...schema})}</script>
 <script defer src="preview.js"></script></head>
-<body><header><a class="brand" href="./"><img width="38" height="38" src="icon.svg" alt="">EdgeFlow</a><nav><a href="gestures.html">Gestures</a><a href="./#setup">Setup</a><a href="${repo}">GitHub ↗</a></nav></header>
+<body><header><a class="brand" href="./"><img width="38" height="38" src="icon.svg" alt="">EdgeFlow</a><nav><a href="gestures.html">Gestures</a><a href="./#tour">Tour</a><a href="./#setup">Setup</a><a href="${repo}">GitHub ↗</a></nav></header>
 <main>${body}</main>
 <footer><div>Developed by <a href="https://github.com/tonymounir">Tony Mounir</a> · <a href="${repo}/blob/main/LICENSE">MIT license</a> · <a href="${repo}/issues">Report an issue</a></div><a class="donate" href="https://paypal.me/TonyMonire"><img src="donate.svg" width="308" height="66" loading="lazy" alt="Donate with PayPal"></a></footer></body></html>`)
 }
@@ -43,6 +43,14 @@ page('index.html','Custom Windows Touchpad Gestures | EdgeFlow','Try Mac-style t
 <small>v${version} · Unsigned ZIP · <a href="${repo}/releases/latest">Verify the checksum</a></small></div>
 <div>${preview}<div class="choices">${picks.map((name,i)=>button(lessons.find(a=>a.name===name),['Drag','Volume','Brightness','Task View'][i])).join('')}</div>
 <p id="tip">${esc(lessons[0].tip)}</p></div></section>
+<section id="tour" aria-labelledby="tour-title"><div class="eyebrow">35-SECOND TOUR</div>
+<h2 id="tour-title">See EdgeFlow in action</h2>
+<video controls playsinline preload="none" width="1280" height="720" poster="media/cover.png" aria-label="EdgeFlow feature tour with on-screen instructions" src="media/tour.mp4"><a href="media/tour.mp4">Open the video</a></video>
+<div><p>Follow the on-screen steps, or open a single gesture below. The tour is silent.</p>
+<ul><li><a href="gestures.html#drag-and-drop">Move a window</a> with three fingers.</li>
+<li>Slide along the left edge for <a href="gestures.html#volume">volume</a> or the right for <a href="gestures.html#brightness">brightness</a>.</li>
+<li><a href="gestures.html#pinch-and-pause">Pinch and pause</a> to open Task View.</li></ul>
+<a href="media/tour.mp4">Open the MP4</a> · <a href="gestures.html">Browse 46 demos</a></div></section>
 <section id="setup"><div class="eyebrow">GET STARTED</div><h2>How do I enable three-finger drag?</h2>
 <ol><li>Extract the ZIP to a folder you plan to keep. This build is unsigned. Windows may show a warning. Only run a copy you trust.</li>
 <li>In Windows Touchpad settings, set <b>Three-finger gestures → Swipes</b> to <b>Nothing</b> to prevent duplicate actions.</li>

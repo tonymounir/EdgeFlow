@@ -2,7 +2,17 @@
 
 EdgeFlow is a free, open-source Windows Precision Touchpad utility. Use Mac-style three-finger drag to move windows, slide along the touchpad edges to change volume and screen brightness, or assign shortcuts to individual apps.
 
-**[Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip)** · [Release notes and SHA-256 checksums](https://github.com/tonymounir/EdgeFlow/releases) · [Try the interactive demos](https://tonymounir.github.io/EdgeFlow/) · [Gesture setup](Gestures.md)
+[![Watch the 35-second EdgeFlow tour with the Windows touchpad dashboard](docs/media/cover.png)](https://tonymounir.github.io/EdgeFlow/media/tour.mp4)
+
+**[▶ Watch the 35-second tour](https://tonymounir.github.io/EdgeFlow/#tour)** · [Try all 46 interactive demos](https://tonymounir.github.io/EdgeFlow/gestures.html)
+
+See how to set up three-finger drag, slide along the edges for volume and brightness, and pinch to open Task View. The silent video includes on-screen instructions.
+
+| Touchpad dashboard | Animated gesture guide |
+| --- | --- |
+| [![Touchpad zones, brightness controls and gesture assignments](docs/media/dashboard.png)](docs/media/dashboard.png) | [![Three-finger drag lesson with playback speed and timeline controls](docs/media/lessons.png)](docs/media/lessons.png) |
+
+**[Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip)** · [Release notes and SHA-256 checksums](https://github.com/tonymounir/EdgeFlow/releases) · [Gesture setup](Gestures.md)
 
 Developed and maintained by [Tony Mounir](https://github.com/tonymounir).
 
