@@ -28,7 +28,7 @@ const page=(file,title,description,body)=>{
 <script defer src="preview.js"></script></head>
 <body><header><a class="brand" href="./"><img width="38" height="38" src="icon.svg" alt="">EdgeFlow</a><nav><a href="gestures.html">Gestures</a><a href="./#setup">Setup</a><a href="${repo}">GitHub ↗</a></nav></header>
 <main>${body}</main>
-<footer>Developed by <a href="https://github.com/tonymounir">Tony Mounir</a> · <a href="${repo}/blob/main/LICENSE">MIT license</a> · <a href="${repo}/issues">Report an issue</a></footer></body></html>`)
+<footer><div>Developed by <a href="https://github.com/tonymounir">Tony Mounir</a> · <a href="${repo}/blob/main/LICENSE">MIT license</a> · <a href="${repo}/issues">Report an issue</a></div><a class="donate" href="https://paypal.me/TonyMonire"><img src="donate.svg" width="308" height="66" loading="lazy" alt="Donate with PayPal"></a></footer></body></html>`)
 }
 const preview=`<div class="pad" id="preview"><div class="line"><strong id="result">Drag the window</strong><button id="play">Play</button></div>
 ${app.match(/<svg viewBox="0 0 520[\s\S]*?<\/svg>/)[0]}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="308" height="66" viewBox="0 0 308 66" role="img" aria-labelledby="label">
+  <title id="label">Donate with PayPal</title>
+  <defs>
+    <linearGradient id="base" x2="1" y2=".35">
+      <stop stop-color="#103840"/>
+      <stop offset=".48" stop-color="#11283d"/>
+      <stop offset="1" stop-color="#25234a"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#42d9bb"/>
+      <stop offset=".52" stop-color="#548cac"/>
+      <stop offset="1" stop-color="#a29aff"/>
+    </linearGradient>
+    <linearGradient id="heart" x2=".8" y2="1">
+      <stop stop-color="#c2fff3"/>
+      <stop offset="1" stop-color="#45e5bc"/>
+    </linearGradient>
+    <linearGradient id="glint">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="306" height="64" rx="19"/></clipPath>
+    <style>
+      @keyframes beat {0%,38%,100%{transform:scale(1)} 10%{transform:scale(1.13)} 20%{transform:scale(.98)} 29%{transform:scale(1.07)}}
+      @keyframes shine {from{transform:translateX(-110px)} to{transform:translateX(360px)}}
+      @keyframes wink {0%,38%,100%{opacity:.55} 15%{opacity:1}}
+      .heart{transform-origin:35px 34px;animation:beat 2.2s ease-in-out 2}
+      .star{animation:wink 2.2s ease-in-out 2}
+      .glint{transform:translateX(-110px);animation:shine 1.6s .45s ease-in-out 2}
+      @media (prefers-reduced-motion:reduce){.heart,.star,.glint{animation:none}}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="306" height="64" rx="19" fill="url(#base)" stroke="url(#rim)" stroke-width="2"/>
+  <g clip-path="url(#frame)"><g class="glint"><path d="M0 0h82L52 66h-82Z" fill="url(#glint)"/></g></g>
+  <path class="heart" fill="url(#heart)" d="M35 47C32 44 20 36 20 28.8A8 8 0 0 1 35 25a8 8 0 0 1 15 3.8C50 36 38 44 35 47Z"/>
+  <path class="star" fill="#cbfff3" d="M51 12q.7 5.4 6 6-5.3.6-6 6-.7-5.4-6-6 5.3-.6 6-6ZM19 39q.5 3.6 4 4-3.5.4-4 4-.5-3.6-4-4 3.5-.4 4-4Z"/>
+  <text x="65" y="40" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#fff">Donate with <tspan font-weight="700" font-style="italic" fill="#92eef8">PayPal</tspan></text>
+  <circle cx="275" cy="33" r="17" fill="#c6bdff" fill-opacity=".15"/>
+  <path d="M269 39l12-12m-11 0h11v11" stroke="#dedaff" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

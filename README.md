@@ -81,9 +81,9 @@ Run `node tools/build-site.cjs` from the repository root after changing the app 
 
 ## Support EdgeFlow
 
-If EdgeFlow makes your touchpad easier to use, you can support development with a one-time donation to Tony Mounir. EdgeFlow is free to use, and donations are optional.
+EdgeFlow is free and open source. An optional donation helps Tony Mounir maintain the app and develop new gestures.
 
-**[Donate with PayPal](<https://paypal.me/TonyMonire>)**
+[![Donate with PayPal](docs/donate.svg)](https://paypal.me/TonyMonire)
 
 ## License
 
