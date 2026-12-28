@@ -1,0 +1,175 @@
+{
+  "enabled": true,
+  "activation": "slideIn",
+  "speed": "medium",
+  "edgeDepth": 0.1,
+  "cornerSize": 0.15,
+  "entryStrip": 0.04,
+  "sections": {
+    "left": {
+      "slide": "volume",
+      "clicks": [],
+      "holdModifiers": false
+    },
+    "right": {
+      "slide": "brightness",
+      "clicks": [],
+      "holdModifiers": false
+    },
+    "top": {
+      "slide": "tabs",
+      "clicks": [],
+      "holdModifiers": false
+    },
+    "bottom": {
+      "slide": "scroll",
+      "clicks": [],
+      "holdModifiers": false,
+      "reverse": true,
+      "momentum": false
+    },
+    "topLeft": {
+      "slide": "off",
+      "clicks": [
+        {
+          "do": "showDesktop"
+        },
+        {
+          "do": "keys",
+          "value": "Ctrl+="
+        },
+        {
+          "do": "keys",
+          "value": "Ctrl+0"
+        }
+      ],
+      "holdModifiers": false,
+      "needsClick": false,
+      "longPress": {
+        "do": "keys",
+        "value": "Win+T"
+      }
+    },
+    "topRight": {
+      "slide": "off",
+      "clicks": [
+        {
+          "do": "taskView"
+        },
+        {
+          "do": "notifications"
+        }
+      ],
+      "holdModifiers": false,
+      "needsClick": false,
+      "longPress": {
+        "do": "keys",
+        "value": "Win+W"
+      }
+    },
+    "bottomLeft": {
+      "slide": "off",
+      "clicks": [
+        {
+          "do": "lock"
+        }
+      ],
+      "holdModifiers": false
+    },
+    "bottomRight": {
+      "slide": "off",
+      "clicks": [
+        {
+          "do": "playPause"
+        },
+        {
+          "do": "nextTrack"
+        },
+        {
+          "do": "prevTrack"
+        }
+      ],
+      "holdModifiers": false,
+      "longPress": {
+        "do": "keys",
+        "value": "Win+A"
+      }
+    },
+    "fourFingerPinch": {
+      "clicks": [
+        {
+          "value": "Ctrl+Esc",
+          "do": "keys"
+        }
+      ],
+      "longPress": {
+        "do": "taskView"
+      }
+    },
+    "fourFingerSpread": {
+      "clicks": [
+        {
+          "do": "showDesktop"
+        }
+      ]
+    },
+    "fiveFingerLeftRight": {
+      "slide": "tabs"
+    },
+    "fiveFingerUpDown": {
+      "slide": "actions",
+      "clicks": [
+        {
+          "do": "keys",
+          "value": "Ctrl+Esc"
+        },
+        {
+          "do": "keys",
+          "value": "Win+S"
+        }
+      ]
+    },
+    "fiveFingerTap": {
+      "clicks": [
+        {
+          "do": "keys",
+          "value": "Win+A"
+        }
+      ]
+    }
+  },
+  "threeFingerDrag": true,
+  "edgePdfRotation": true,
+  "apps": [
+    {
+      "app": "chrome",
+      "sections": {
+        "fiveFingerUpDown": {
+          "slide": "custom",
+          "forward": "Alt+Left",
+          "back": "Alt+Right"
+        }
+      }
+    },
+    {
+      "app": "msedge",
+      "sections": {
+        "fiveFingerUpDown": {
+          "slide": "custom",
+          "forward": "Alt+Left",
+          "back": "Alt+Right"
+        }
+      }
+    },
+    {
+      "app": "firefox",
+      "sections": {
+        "fiveFingerUpDown": {
+          "slide": "custom",
+          "forward": "Alt+Left",
+          "back": "Alt+Right"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bHC13f4K+eu3ZgP8+Zbm7F7nKs9cokkwUdxDNMzq53Q='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>EdgeFlow · Touchpad studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#162831;font:15px/1.5 "Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;border-radius:10px;padding:10px 14px;font-weight:550;text-align:left}button:hover{background:#e9f1f2}button:focus-visible,select:focus-visible{outline:3px solid #12ac99}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.035em}small,.muted{color:#596c77;font-size:13px}header,nav,.row,.split,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split,header,footer{justify-content:space-between}header{padding:16px 4%;background:#fff;border-bottom:1px solid #dce3e7}.logo{font-size:22px;font-weight:700;letter-spacing:-1px}.mark{width:34px;height:28px;background:#123943;border:3px solid #123943;border-radius:8px;box-shadow:inset 0 0 0 2px #68ead1;position:relative}.mark:after{content:"";position:absolute;background:#68ead1;width:7px;height:7px;bottom:4px;right:4px;border-radius:50%}nav button[aria-pressed=true],.primary{background:#103a40;color:white}.primary:hover{background:#19565d}main{width:92%;max-width:1190px;margin:28px auto 48px}.grid{display:grid;grid-template-columns:minmax(275px, .85fr) minmax(0,2fr);gap:22px;align-items:start;margin-top:20px}aside,article,.box{background:white;border:1px solid #dfe6e8;border-radius:20px;padding:18px;box-shadow:0 5px 15px #152b3505}aside{padding:10px}aside button{display:flex;width:100%;align-items:center;gap:12px;padding:10px 12px}aside button[aria-pressed=true]{background:#dbf6ef;color:#07584d}aside small{display:block;font-weight:400}aside b{width:32px;height:32px;background:#f0f4f5;display:grid;place-items:center;border-radius:9px;font-size:17px}aside button[aria-pressed=true] b{background:#107b6d;color:white}.label{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px;color:#537079}aside .label{padding:14px 12px 5px}article{position:sticky;top:12px;padding:0;overflow:hidden}.intro{padding:20px 24px 14px}.stage{margin:0 16px;border-radius:14px;background:radial-gradient(ellipse at top,#274c59,#102731 75%);color:#f4fffc;text-align:center;padding:16px 0 8px}.stage svg{display:block;width:100%;height:clamp(220px,32vh,350px)}.stage .label{color:#92e2d4}.stage strong{font-size:19px;display:block}.action{padding:15px 24px;min-height:92px}.action p{margin-top:4px;max-width:74ch}footer{border-top:1px solid #e4eaec;padding:12px 18px}.tag{display:inline-block;background:#e6f5f1;color:#09695b;border-radius:30px;font-size:12px;padding:5px 12px;font-weight:600}.track{background:#32525b;height:3px;margin:0 6%;overflow:hidden}.track i{display:block;background:#67ebcd;height:100%;width:0}.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:20px 0}.box{padding:22px}.box p{margin:9px 0;color:#435963}.box h3{font-size:17px}select,input[type=file]{max-width:100%;border:1px solid #cedadd;padding:8px;border-radius:9px;background:white}label{display:block;margin-top:12px}label select{display:block;width:100%;margin-top:5px}input{accent-color:#107b6d}a{color:#09695b}.hidden,[hidden]{display:none!important}#mobile{display:none}
+@media(max-width:760px){.grid{display:block}aside{display:none}#mobile{display:block;width:100%;margin-bottom:12px}header{gap:12px}nav{gap:2px}button{padding:10px;font-size:14px}main{margin-top:16px}.intro,.action,footer{padding:14px}.stage{margin:0 8px}.stage svg{height:215px}article{position:static}.stage strong{font-size:16px}}
+body{background:#151f2b;color:#f0f7fa}header,article,aside,.box,.stage,select,button,input{background-color:#222f3d;color:#f0f7fa;border-color:#405161}header{background:#1c2a34}small,.muted,.label,.box p,aside button small{color:#bacbd6}nav button[aria-pressed=true],.primary,aside button[aria-pressed=true]{background:#225657;color:#b8fff0}button:hover{background:#364855}a{color:#84e7db}footer{border-color:#405161}</style>
+<header><div class="row logo"><span class="mark"></span>EdgeFlow</div><nav><button>Gesture guide</button><button>Profile editor</button><button>All settings</button></nav><span class="muted">Windows · Precision Touchpad</span></header>
+<main>
+<section><div class="split"><div><h1>Touchpad gestures</h1><p class="muted">Your setup and optional examples · Previews never control your PC</p></div><button class="primary" id="tour">▶ Watch all</button></div>
+<div class="grid"><aside></aside><div><select id="mobile" aria-label="Gesture"></select>
+<article><div class="intro split"><div aria-live="polite"><div class="label" id="group"></div><h2 id="title"></h2></div><span class="tag" id="type"></span></div>
+<div class="stage"><div class="label" id="phase"></div><strong id="result"></strong>
+<svg viewBox="0 0 520 302" role="img" aria-label="Animated touchpad with one dot per finger">
+<defs><linearGradient id="metal" x2=".25" y2="1"><stop stop-color="#ecf3f5"/><stop offset="1" stop-color="#b7cbd0"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#087c70"/></marker></defs>
+<rect x="44" y="23" width="432" height="262" rx="22" fill="#071e27"/><rect x="44" y="16" width="432" height="262" rx="22" fill="url(#metal)" stroke="#fff" stroke-width="2"/>
+<rect x="87" y="42" width="346" height="210" rx="15" fill="none" stroke="#536a713b" stroke-dasharray="5 6"/>
+<g id="zone"></g><g id="paths"></g><g id="dots"></g></svg>
+<div class="track"><i></i></div></div>
+<div class="action"><div class="label" id="method"></div><p id="tip"></p></div>
+<footer><div class="row"><button id="play">Ⅱ Pause</button><button id="replay">↻ Replay</button></div><div class="row"><button id="prev" aria-label="Previous gesture">←</button><small id="count"></small><button id="next" class="primary">Next →</button></div></footer>
+</article></div></div></section>
+<section hidden><h1>Profile editor</h1><p>Edit a copy of your setup. To apply it, download the profile and choose <b>Import</b> in EdgeFlow.</p>
+<div class="boxes"><div class="box"><h3>Starting profile</h3><p>Load a fresh export from EdgeFlow to keep any recent changes. The default copy matches the setup when this guide was created.</p><input id="file" type="file" accept=".json" aria-label="Load exported settings"><p id="status" role="status">Using the original custom setup</p><button class="primary" id="save">Download profile</button></div>
+<div class="box"><h3>General</h3><label>Speed<select id="speed"><option value="slow">Slow</option><option value="medium">Medium</option><option value="fast">Fast</option></select></label><label><input type="checkbox" id="drag"> Three-finger drag</label><label><input type="checkbox" id="full"> Pause EdgeFlow in full screen</label><p>For drag, keep Windows three-finger swipes set to Nothing. Turning off drag leaves your EdgeFlow swipe assignments available.</p></div></div>
+<div class="boxes" id="fields"></div></section>
+<section hidden><h1>All settings</h1><p>Open EdgeFlow from Start while it’s running to reach the native controls. Changes there save automatically.</p><div class="boxes" id="library"></div></section>
+
+</main>
+<script>
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
+const lessons=[]
+let group=''
+function add(icon,name,method,gesture,result,tip,source='EdgeFlow'){lessons.push({icon,name,method,gesture,result,tip,source,group})}
+group='Mac-style gestures'
+add('↗','Drag and drop','3 fingers · move together','drag','Drag the window','Point at a title bar first. Move three fingers together without clicking. Lift a finger to drop. Start over text to select it instead.')
+add('↘','Open Start','4 fingers · pinch inward','pinch','Start menu','Bring your thumb and three fingertips together. Keep the center still. Lift all four before repeating to close Start.')
+add('↖','Reveal desktop','4 fingers · spread outward','spread','Show or restore desktop','Start with four fingertips close together and spread them apart. Repeat to restore your windows.')
+add('◎','Pinch and pause','4 fingers · hold after pinching','pause','Task View','Pinch inward, stay together for at least half a second, then lift. A quick lift opens Start instead.')
+add('↻','Rotate a PDF','2 fingers · twist in Edge','twist','Rotate the page 90°','Open a PDF in Microsoft Edge. Turn two fingertips around their midpoint at least 40°, then lift. Reverse to turn the other way. EdgeFlow sends Ctrl + [ or ] in Edge, even outside PDFs. Disable it under Pinch if needed.')
+add('↔','Switch apps','5 fingers · sideways','5h','Window picker','Slide horizontally to move through open windows. Lift to select. Five fingers keep three-finger drag available.')
+add('↕','Start and Search','5 fingers · up or down','5v','Up for Start · Down for Search','Outside Chrome, Edge and Firefox, swipe up for Start or down for Search.')
+add('↩','Browser history','5 fingers · up or down','5v','Up for Back · Down for Forward','Use in Chrome, Edge or Firefox. You can also use ordinary two-finger horizontal swipes when the browser supports them.')
+add('☷','Quick Settings','5 fingers · tap','5t','Windows Quick Settings','Tap five fingers together and lift. This opens the Windows equivalent of Control Center.')
+group='iPad navigation mode'
+for(let [icon,n,m,g,r,t] of [
+['↑','Go Home','swipe up','3u','Start menu','Swipe up and lift promptly.'],
+['⇡','App Switcher','swipe up and pause','3p','Task View','Swipe up, pause for half a second, then lift.'],
+['⇄','Change apps','swipe sideways','3h','Switch applications','Swipe left for Alt + Tab or right for Alt + Shift + Tab.'],
+['↓','Find an app','swipe down','3d','Windows Search','Swipe down with three fingers moving together.']
+])add(icon,n,'3 fingers · '+m,g,r,'Select Drag in EdgeFlow and enable iPad navigation. This replaces three-finger drag. '+t,'iPad mode')
+group='Windows gestures'
+function win(...a){add(...a,'Windows')}
+win('↑','Task View','4 fingers · swipe up','4u','All open windows','Slide four fingers upward together, then lift. Select a window or create a new desktop.')
+win('↓','Show desktop','4 fingers · swipe down','4d','Desktop','Move four fingers straight down together. Keep their spacing even.')
+win('⇄','Switch desktops','4 fingers · left or right','4h','Switch virtual desktops','Swipe sideways with four fingers. You need two desktops. Press Win + Ctrl + D to create one.')
+win('⌕','Search','3 fingers · tap','3t','Windows Search','Touch with three fingers at once and quickly lift without moving or clicking.')
+win('☷','Notifications','4 fingers · tap','4t','Notification center','Tap four fingers together without swiping or squeezing them.')
+win('↕','Scroll','2 fingers · slide','2v','Scroll the page','Move both fingers in parallel. Two-finger scrolling works in the middle of the pad.')
+win('±','Zoom','2 fingers · pinch or spread','zoom','Zoom in or out','Spread two fingers to zoom in. Pinch to zoom out in apps that support it.')
+win('⋯','Right-click','2 fingers · tap','2t','Context menu','Place the pointer on an item, then tap with two fingers together.')
+win('•','Select','1 finger · tap','1t','Select an item','Move the pointer to an item. Tap once in the middle to select it.')
+win('↝','Tap and drag','1 finger · double-tap and hold','hold','Move a selection','Tap twice in quick succession. Keep the finger down on the second tap, move, then lift.')
+group='Edge controls'
+for(const [i,n,m,g,r,t] of [
+['◖','Volume','Left edge','L','Louder / quieter','Slide up for louder or down for quieter. Hold Ctrl + Shift for smaller steps.'],
+['☀','Brightness','Right edge','R','Brighter / dimmer','Slide up to brighten the display or down to dim it. Hold Ctrl + Shift for fine adjustments.'],
+['▣','Switch windows','Top edge','T','Alt + Tab','Slide right for the next window or left for the previous one. Lift to choose the highlighted window.'],
+['↔','Horizontal scroll','Bottom edge','B','Move content sideways','Content follows your finger in a horizontally scrollable window. Lifting stops the scroll immediately.']])add(i,n,m+' · 1 finger',g,r,'Enter from outside the pad, away from the corners. '+t)
+group='Corner controls'
+for(const [i,n,m,g,r,t] of [
+['◤','Toggle desktop','Top left','tl1','Desktop','Tap once without pressing down. Tap again after a pause to restore windows.'],
+['◥','Open Task View','Top right','tr1','Task View','Lightly tap once, then lift and wait.'],
+['◥','See notifications','Top right','tr2','Notification center','Tap twice quickly in the same spot. No physical click is needed.'],
+['◣','Lock your PC','Bottom left','bl1','Lock screen','Press until the pad clicks once. This locks your PC immediately when performed on the real pad.'],
+['◢','Play or pause','Bottom right','br1','Play / pause','Physically click once to control the active media player.'],
+['◢','Next track','Bottom right','br2','Skip forward','Click down twice quickly in the same corner.'],
+['◢','Previous track','Bottom right','br3','Go back','Click down three times quickly without leaving the corner.']])add(i,n,m+' · '+g[2]+(g[0]=='b'?' click':' tap')+(g[2]=='1'?'':'s'),g,r,t)
+add('＋','Increase zoom','Top left · 2 taps','tl2','Zoom in','Double-tap for one zoom step in a browser or compatible PDF reader. This is a shortcut, not automatic content fitting.')
+add('−','Reset zoom','Top left · 3 taps','tl3','Default zoom','Triple-tap quickly to send Ctrl + 0 in a supported app.')
+add('▤','Focus the taskbar','Top left · touch and hold','tlH','Taskbar','Rest one finger for half a second to focus the Windows taskbar. Use the arrow keys and Enter to open an app.')
+add('▦','Widgets','Top right · touch and hold','trH','Widgets board','Hold a finger still for half a second to open Windows Widgets if available.')
+add('☷','Quick Settings','Bottom right · click and hold','brH','Quick Settings','Press until the touchpad clicks, hold for half a second and release.')
+group='Optional assignments'
+for(const [n,m,g,r,t] of [
+['Five-finger tap','5 fingers · tap','5t','Example · Take a screenshot','Choose 5 fingers → Tap → Screenshot. Check for five orange dots on the EdgeFlow map.'],
+['Browser tabs','5 fingers · sideways','5h','Example · Change tabs','Select the five-finger horizontal swipe, then Custom keys and the Ctrl + Tab preset.'],
+['Seek media','5 fingers · up or down','5v','Example · Seek forward or back','Choose Seek on the vertical swipe. The player must support arrow-key seeking.'],
+['Long press','Top left · hold','long','Example · Mute','Assign Mute to the hold slot. Keep your finger still for half a second.'],
+['Split an edge','Left edge · upper half','split','Example · Two controls','Enable Split in two halves on the left edge. Assign each half separately. The starting half controls the entire slide.'],
+['Click and slide','Right edge · press first','press','Example · Adjust brightness','Enable Require a physical click on the right edge. Click down, keep holding, slide and release.'],
+['Two directions','5 fingers · sideways','5h','Example · Arrange windows','Choose A different action each way. Assign left and right screen halves to their matching directions.']])add('+',n,m,g,r,t,'Optional')
+const pages=all('main>section')
+let page=0,idx=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,tour=false,elapsed=0,last=performance.now()
+all('nav button').forEach((b,i)=>b.onclick=()=>{page=i;pages.forEach((p,k)=>p.hidden=k!==i);all('nav button').forEach((v,k)=>v.setAttribute('aria-pressed',i===k))})
+all('nav button')[0].click()
+let bucket
+lessons.forEach((a,i)=>{
+ if(a.group!==lessons[i-1]?.group){
+ $('aside').insertAdjacentHTML('beforeend','<div class="label">'+a.group+'</div>')
+ bucket=document.createElement('optgroup');bucket.label=a.group;$('#mobile').append(bucket)}
+ let b=document.createElement('button');b.innerHTML='<b aria-hidden="true">'+a.icon+'</b><span>'+a.name+'<small>'+a.method+'</small></span>';b.onclick=()=>pick(i);$('aside').append(b)
+ bucket.append(new Option(a.name+' · '+a.method,i))
+})
+function pick(i){idx=(i+lessons.length)%lessons.length;elapsed=0
+ const a=lessons[idx]
+ for(let [k,s] of Object.entries({group:a.group,title:a.name,type:a.source,method:a.method,tip:a.tip,count:(idx+1)+' / '+lessons.length,result:a.result}))$('#'+k).textContent=s
+ $('#mobile').value=idx;all('aside button').forEach((b,k)=>b.setAttribute('aria-pressed',k===idx))
+ $('#next').textContent=idx===lessons.length-1?'First ↺':'Next →'
+ if(!playing)elapsed=2200
+ draw(elapsed/4800);controls()
+}
+function controls(){scheduleGuide();$('#play').textContent=playing?'Ⅱ Pause':'▶ Play';$('#tour').textContent=tour?'■ End tour':'▶ Watch all'}
+$('#mobile').onchange=e=>pick(+e.target.value)
+$('#prev').onclick=()=>pick(idx-1);$('#next').onclick=()=>pick(idx+1)
+$('#replay').onclick=()=>{playing=true;pick(idx)}
+$('#play').onclick=()=>{playing=!playing;controls()}
+$('#tour').onclick=()=>{tour=!tour;if(tour){playing=true;pick(0)}controls()}
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>(1-Math.cos(Math.PI*clamp(x)))/2
+function draw(t){
+ const a=lessons[idx],g=a.gesture,corner=/^[tb][lr]/.test(g),tap=g.endsWith('t')&&g.length===2,edge=['L','R','T','B','split','press'].includes(g)
+ let u=ease((t-.18)/.52),phase=t<.18?'Place fingers':t<.73?'Move together':'Lift to finish',dots='',paths='',zone='',alpha=1-clamp((t-.79)*7),res=a.result
+ function area(x,y,w,h){zone='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="#20b99b" opacity=".36"/>'}
+ function dot(x,y,X=x,Y=y,p=u,press=0){
+ const cx=x+(X-x)*p,cy=y+(Y-y)*p
+ if(X!==x||Y!==y)paths+='<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="#087c70" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#arrow)"/>'
+ dots+='<g transform="translate('+cx+' '+cy+')" opacity="'+alpha+'"><circle r="'+(20+press*10)+'" fill="#008f80" opacity=".22"/><circle r="'+(14-press*3)+'" fill="#07635f" stroke="#fff" stroke-width="2.5"/><circle r="5" fill="#8df8df"/></g>'
+ }
+ if(g==='twist'){
+ let angle=(ease((t-.12)/.6)*1.7-.85)
+ phase=t<.73?'Twist around the center':'Lift to finish'
+ paths='<circle cx="260" cy="147" r="88" fill="none" stroke="#087c70" stroke-width="3" stroke-dasharray="5 5"/>'
+ for(let sign of [-1,1])dot(260+sign*88*Math.cos(angle),147+sign*88*Math.sin(angle))
+ }else if(corner||tap||g==='long'){
+ let holding=g==='long'||g[2]==='H',n=corner&&!holding?+g[2]:1,k=tap?+g[0]:1,x=tap?260:g[1]==='r'?443:77,y=tap?147:g[0]==='b'?258:36
+ if(!tap)area(x-31,y-19,62,38)
+ let beat=(t-.12)/.185,down=holding?t>.13&&t<.7:beat>=0&&beat<n&&beat%1<.62
+ let verb=holding?'Hold still':g[0]==='b'?'Click':'Tap'
+ phase=down?verb+(n>1?' '+(1+Math.floor(beat))+' of '+n:''):t<.12?'Get ready':beat<n&&g!=='long'?'Lift':'Release'
+ alpha=down?1:t<.12||beat<n&&g!=='long'?.38:0
+ for(let j=0;j<k;j++){let xx=x+(j-(k-1)/2)*49,yy=y+Math.abs(j-(k-1)/2)*9;dot(xx,yy,xx,yy,0,down?1:0)}
+ }else if(edge){
+ let v=['L','R','split','press'].includes(g),left=g==='L'||g==='split',top=g==='T'
+ let reverse=t>=.5&&g!=='split'&&g!=='press',f=g==='split'||g==='press'?t:t*2%1
+ let entry=ease(f/.19),move=ease((f-.24)/.52)
+ alpha=1-clamp((f-.79)*6)
+ phase=f<.22?g==='press'?'Click and hold':'Enter from outside':f>.79?'Lift':v?reverse?'Slide down':'Slide up':reverse?'Slide left':'Slide right'
+ if(v){let x=left?58:462,yy=g==='split'?129:215
+ area(left?45:433,56,42,g==='split'?90:182)
+ if(g!=='press')x+=(left?-35:35)*(1-entry)
+ dot(x,reverse?79:yy,x,reverse?yy:79,move,g==='press'?1:0)
+ if(g==='L'||g==='R')res=(g==='L'?'Volume  ':'Brightness  ')+Math.round(25+55*(reverse?1-move:move))+'%'
+ }else{let y=(top?28:266)+(top?-26:26)*(1-entry);area(109,top?17:251,302,26);dot(reverse?390:130,y,reverse?130:390,y,move)
+ res=top?reverse?'Previous window':'Next window':reverse?'Content moves left':'Content moves right'}
+ }else if(['pinch','spread','zoom','pause'].includes(g)){
+ let rev=g==='pinch'||g==='pause'||g==='zoom'&&t>=.5,n=g==='zoom'?2:4
+ if(n===2){u=ease((t*2%1-.16)/.54);alpha=1-clamp((t*2%1-.78)*6);res=rev?'Zoom out':'Zoom in'}
+ phase=alpha<.5?'Lift all fingers':rev?'Pinch inward':'Spread outward'
+ if(g==='pause'){u=ease((t-.1)/.35);if(t>.45&&t<.8)phase='Pause for ½ second'}
+ for(let j=0;j<n;j++){let angle=j*2*Math.PI/n-.72,dx=Math.cos(angle),dy=Math.sin(angle),start=rev?106:32,end=rev?32:106;dot(260+dx*start,147+dy*start,260+dx*end,147+dy*end)}
+ }else if(g==='hold'){
+ phase=t<.19?'Tap once':t<.35?'Tap again and hold':t<.78?'Drag':'Release';if(t>.12&&t<.21)alpha=.1;dot(160,180,355,105,ease((t-.34)/.42),1)
+ }else{
+ let drag=g==='drag',n=drag?3:+g[0],h=g.endsWith('h'),both=h||g.endsWith('v'),reverse=both&&t>.5
+ if(both){let f=t*2%1;u=ease((f-.13)/.61);alpha=1-clamp((f-.8)*6)}
+ let dx=drag?146:h?reverse?-134:134:0,dy=drag?-72:h?0:g==='4d'||reverse?124:-124
+ phase=alpha<.45?'Lift':drag?'Drag together':'Swipe '+(dx?dx>0?'right':'left':dy>0?'down':'up')
+ if(g==='3p'){u=ease((t-.1)/.35);if(t>.45&&t<.8)phase='Pause for ½ second'}
+ if(drag)zone='<g transform="translate('+(100+dx*u)+' '+(129+dy*u)+')"><rect width="183" height="116" rx="10" fill="#f7fcfc" stroke="#8ca5ae"/><path d="M0 24H183" stroke="#8ca5ae"/><circle cx="14" cy="12" r="4" fill="#16897c"/><path d="M16 48H158M16 64H128M16 80H144" stroke="#c9dada" stroke-width="7"/></g>'
+ for(let j=0;j<n;j++){let offset=j-(n-1)/2,x=260+offset*47-dx/2,y=140+Math.abs(offset)*10-dy/2;dot(x,y,x+dx,y+dy)}
+ }
+ $('#phase').textContent=phase;$('#result').textContent=res;$('#zone').innerHTML=zone;$('#paths').innerHTML=paths;$('#dots').innerHTML=dots;$('.track i').style.width=t*100+'%'
+}
+let guidePending=false
+function scheduleGuide(){if(!guidePending&&playing&&page===0&&!document.hidden){guidePending=true;requestAnimationFrame(loop)}}
+function loop(now){guidePending=false;let dt=now-last;if(dt>32){last=now;if(playing&&page===0&&!document.hidden){elapsed+=Math.min(dt,100);if(elapsed>=4800){elapsed=0;if(tour){if(idx===lessons.length-1){tour=false;playing=false;elapsed=4100;controls()}else pick(idx+1)}}draw(elapsed/4800)}}scheduleGuide()}
+pick(0)
+let profile={"enabled":true,"activation":"slideIn","speed":"medium","edgeDepth":0.1,"cornerSize":0.15,"entryStrip":0.04,"sections":{"left":{"slide":"volume","clicks":[],"holdModifiers":false},"right":{"slide":"brightness","clicks":[],"holdModifiers":false},"top":{"slide":"tabs","clicks":[],"holdModifiers":false},"bottom":{"slide":"scroll","clicks":[],"holdModifiers":false,"reverse":true,"momentum":false},"topLeft":{"slide":"off","clicks":[{"do":"showDesktop"},{"do":"keys","value":"Ctrl+="},{"do":"keys","value":"Ctrl+0"}],"holdModifiers":false,"needsClick":false,"longPress":{"do":"keys","value":"Win+T"}},"topRight":{"slide":"off","clicks":[{"do":"taskView"},{"do":"notifications"}],"holdModifiers":false,"needsClick":false,"longPress":{"do":"keys","value":"Win+W"}},"bottomLeft":{"slide":"off","clicks":[{"do":"lock"}],"holdModifiers":false},"bottomRight":{"slide":"off","clicks":[{"do":"playPause"},{"do":"nextTrack"},{"do":"prevTrack"}],"holdModifiers":false,"longPress":{"do":"keys","value":"Win+A"}},"fourFingerPinch":{"clicks":[{"value":"Ctrl+Esc","do":"keys"}],"longPress":{"do":"taskView"}},"fourFingerSpread":{"clicks":[{"do":"showDesktop"}]},"fiveFingerLeftRight":{"slide":"tabs"},"fiveFingerUpDown":{"slide":"actions","clicks":[{"do":"keys","value":"Ctrl+Esc"},{"do":"keys","value":"Win+S"}]},"fiveFingerTap":{"clicks":[{"do":"keys","value":"Win+A"}]}},"threeFingerDrag":true,"edgePdfRotation":true,"apps":[{"app":"chrome","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}},{"app":"msedge","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}},{"app":"firefox","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}}]}
+const slides={off:'Nothing',volume:'Volume',brightness:'Brightness',tabs:'Switch windows',scroll:'Scroll',seek:'Seek media',zoom:'Zoom',tracks:'Change tracks',desktops:'Switch desktops'}
+const actions={none:'Nothing',start:'Start menu',taskView:'Task View',showDesktop:'Show desktop',notifications:'Notifications',mute:'Mute',playPause:'Play or pause',nextTrack:'Next track',prevTrack:'Previous track',screenshot:'Screenshot',lock:'Lock computer',windowLeft:'Left half',windowRight:'Right half',maximize:'Maximize or restore',minimize:'Minimize',nextScreen:'Next monitor',closeWindow:'Close window'}
+function fields(){
+ $('#fields').replaceChildren()
+ for(let [key,id] of [['threeFingerDrag','drag'],['offInFullscreen','full'],['speed','speed']]){
+ let obj=$('#'+id),prop=id==='speed'?'value':'checked';obj[prop]=profile[key]??(id==='speed'?'medium':false);obj.onchange=()=>profile[key]=obj[prop]}
+ function card(name){let b=document.createElement('div');b.className='box';b.innerHTML='<h3>'+name+'</h3>';$('#fields').append(b);return b}
+ function select(box,label,options,value,change){
+ let line=document.createElement('label'),sel=document.createElement('select');line.textContent=label
+ for(let [v,name] of Object.entries(options))sel.add(new Option(name,v))
+ if(!Object.hasOwn(options,value))sel.add(new Option('Custom · keep existing',value))
+ sel.value=value;sel.onchange=()=>change(sel.value);line.append(sel);box.append(line)
+ }
+ function sec(k){return profile.sections[k]??={}}
+ function click(box,k,label,i=0){
+ let a=profile.sections[k],c=i===3?a?.longPress:a?.clicks?.[i],val=c?.do==='keys'&&c.value==='Ctrl+Esc'?'start':c?.do||'none'
+ select(box,label,actions,val,v=>{
+ let s=sec(k),spec=v===val&&c?c:v==='start'?{do:'keys',value:'Ctrl+Esc'}:{do:v}
+ if(i===3)s.longPress=spec
+ else{s.clicks??=[];while(s.clicks.length<=i)s.clicks.push({do:'none'});s.clicks[i]=spec}
+ })
+ }
+ function slide(box,k,label){let val=profile.sections[k]?.slide||'off';select(box,label,slides,val,v=>sec(k).slide=v)}
+ let b=card('Apple gesture options')
+ select(b,'Three-finger movement',{drag:'Mac drag',ipad:'iPad navigation',custom:'Custom swipes'},profile.threeFingerDrag?'drag':profile.ipadNavigation?'ipad':'custom',v=>{profile.threeFingerDrag=v==='drag';profile.ipadNavigation=v==='ipad';fields()})
+ $('#drag').parentElement.hidden=true
+ select(b,'Microsoft Edge PDF rotation',{on:'Two-finger twist',off:'Off'},profile.edgePdfRotation?'on':'off',v=>profile.edgePdfRotation=v==='on')
+ click(b,'fourFingerPinch','Pinch and pause',3)
+ b=card('Edge actions')
+ for(let k of ['left','right','top','bottom'])slide(b,k,k[0].toUpperCase()+k.slice(1))
+ b=card('Four-finger gestures');click(b,'fourFingerPinch','Pinch');click(b,'fourFingerSpread','Spread')
+ b.insertAdjacentHTML('beforeend','<p>The guide always demonstrates your original setup. Changes here only affect the downloaded copy.</p>')
+ for(let [k,n] of Object.entries({topLeft:'Top left',topRight:'Top right',bottomLeft:'Bottom left',bottomRight:'Bottom right'})){
+ b=card(n+' corner')
+ select(b,'Activation',{tap:'Light tap',press:'Physical click'},profile.sections[k]?.needsClick===false?'tap':'press',v=>sec(k).needsClick=v==='press')
+ ;['Single','Double','Triple','Hold'].forEach((l,i)=>click(b,k,l,i))
+ }
+ for(let [k,n] of [['three',3],['four',4],['five',5]]){
+ b=card(n+' fingers');slide(b,k+'FingerLeftRight','Swipe left or right');slide(b,k+'FingerUpDown','Swipe up or down');click(b,k+'FingerTap','Tap')
+ if(n<5)b.insertAdjacentHTML('beforeend','<p>Disable matching Windows gestures before assigning them in EdgeFlow.'+(n===3?' Drag takes priority over swipes.':'')+'</p>')
+ }
+ b=card('Advanced controls');b.insertAdjacentHTML('beforeend','<p>Use the native EdgeFlow window for custom shortcuts, split edges, per-app rules, scroll options, startup and action sequences. Existing advanced settings stay in the profile.</p>')
+}
+$('#file').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return
+ if(file.size>1048576){$("#status").textContent="Choose a profile no larger than 1 MiB.";return}
+ try{let data=JSON.parse(await file.text())
+ if(!data?.sections||typeof data.sections!=='object'||Array.isArray(data.sections)||!['left','right','top','bottom'].every(k=>data.sections[k]&&typeof data.sections[k]==='object'))throw Error()
+ profile=data;fields();$('#status').textContent='Loaded '+file.name+' · Imports exclude apps, websites, commands and sequences.'}
+ catch{$('#status').textContent='Choose a JSON file exported by EdgeFlow.'}
+}
+$('#save').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}));a.download='EdgeFlow-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ $('#status').textContent='In EdgeFlow, select Import and choose EdgeFlow-profile.json.'
+}
+fields()
+for(let [title,body] of [
+['Mac or iPad mode','Select a three-finger swipe cell in EdgeFlow. Drag and iPad navigation are mutually exclusive. Turn both off to use custom swipes. Leave Windows three-finger swipes set to Nothing.'],
+['Windows equivalents','Start stands in for Home and Launchpad. Task View replaces Mission Control and App Switcher. Win + T focuses the taskbar. Widgets and Quick Settings replace Today View and Control Center. Windows has no direct equivalent for Slide Over, Force Touch or Apple cross-device controls.'],
+['Two-finger gestures','Windows handles secondary clicks, scrolling and pinch zoom. Try two-finger horizontal swipes in supported browsers. PDF rotation sends bracket shortcuts throughout Microsoft Edge. Open the Pinch cell to turn rotation off.'],
+['Power and startup','Use the main switch or tray menu to pause EdgeFlow. In Preferences, Start with Windows launches it at sign-in. Closing settings leaves it running. Quit EdgeFlow from the tray to exit. Windows gestures remain active.'],
+['Windows touchpad settings','Open Settings → Bluetooth & devices → Touchpad. Keep three-finger swipes on Nothing for drag and four-finger swipes on Switch desktops and show desktop. Three-finger taps open Search and four-finger taps open notifications.'],
+['Touchpad map','Select any edge, corner or gesture cell. Orange dots show actual contacts. In Preferences, Edge size and Corner size adjust the active zones. The original profile uses 10% edges and 15% corners.'],
+['Speed and activation','In Preferences, choose Slow, Medium or Fast. Ctrl + Shift gives fine adjustments except when scrolling. Require a physical click affects one region. The click setting in Preferences changes every region, and a dash means activation varies.'],
+['Edges and scrolling','Start at the outer rim with one finger. Move along the edge. Reverse direction makes content follow your finger. Keep scrolling after a quick flick adds momentum. Touch the pad to stop it. Horizontal edges scroll sideways.'],
+['Split controls','Select an edge and enable Split in two halves. Select each half to assign its action. The click requirement is shared. A slide keeps the action of the starting half until you lift.'],
+['Swipe choices','Select volume, brightness, seek, zoom, window switching, tracks, virtual desktops, custom keys, scroll or different actions for each direction. Up and right increase or advance. Down and left decrease or go back.'],
+['Repeat and hold','Tracks, desktops and custom shortcuts normally fire once per swipe. Enable Repeat for multiple steps. Holding modifiers keeps the window picker open until you lift. Direction-specific actions fire once.'],
+['Custom keys','Choose Custom keys on an edge or swipe. Pick a preset or record shortcuts for each direction. Try Ctrl + Tab and Ctrl + Shift + Tab for browser tabs. Alt + Tab switches windows.'],
+['Corners and taps','Corners accept one, two or three taps or clicks, plus a half-second hold. Multi-finger taps have one action. Choose Nothing to clear an assignment.'],
+['Window management','Choose left half, right half, maximize or restore, minimize, next screen or close. The target is the front window. Elevated programs may reject these actions.'],
+['Media and system','Assign mute, play or pause, next or previous track, screenshot, Task View, show desktop, notifications or lock. Screenshot opens the Windows snipping tool.'],
+['Apps and sequences','Choose a local .exe, an HTTPS website or a keyboard shortcut. Shell commands are disabled. For a sequence, choose Several actions → Edit actions. Add up to 20 steps. Use Wait between launching an app and sending keys.'],
+['Per-app profiles','Choose Add app and select its executable. Pick it under Profile, then override only the controls you want to change. Other controls follow All apps. Remove deletes that app’s overrides.'],
+['Full-screen mode','Enable Turn off while a full-screen app or game is in front to pause EdgeFlow in games, videos and presentations. A maximized window still uses your gestures.'],
+['Backups and troubleshooting','Export saves a JSON copy. Import blocks apps, websites, shell commands and sequences. It lists custom shortcuts and saves the previous setup in %APPDATA%\\EdgeFlow\\settings.before-import.json. Use Open log in the tray if contacts are missing. Check for overlapping Windows assignments if two actions happen.']
+])$('#library').insertAdjacentHTML('beforeend','<div class="box"><h3>'+title+'</h3><p>'+body+'</p></div>')
+all('nav button')[0].addEventListener('click',scheduleGuide)
+document.addEventListener('visibilitychange',scheduleGuide)
+</script>
+</html>

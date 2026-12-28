@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeFlow settings</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f1f2f4; --card: #ffffff; --fg: #1c1c1e; --muted: #6a6a72; --border: #cfd0d6;
+    --accent: #0067c0; --zone: #c3d6ec; --zone-hover: #a9c7e6; --zone-sel: #7fb0de; --zone-off: transparent;
+    --pad: #f4f5f7; --padline: #9a9aa2; --ink: #2b2b30; --bad: #fde4e4;
+    --on: #0f7b0f; --on-text: #0f6e0f; --off: #6e6e73;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181b; --card: #222327; --fg: #ececf0; --muted: #a2a2ac; --border: #3c3d44;
+      --accent: #4aa3ff; --zone: #2f4a67; --zone-hover: #3a5d82; --zone-sel: #3f78b0; --zone-off: transparent;
+      --pad: #2a2b30; --padline: #5a5b63; --ink: #e8e8ee; --bad: #5a2a2a;
+      --on: #2ea043; --on-text: #56d364; --off: #8b8b94;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 16px 20px 0; max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0; }
+  #status { color: var(--muted); font-size: 13px; }
+  #status.err { color: #d33; }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 28px; display: grid; gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+  label.inline { display: inline-flex; gap: 8px; align-items: center; }
+  /* the on/off switch: larger than the other controls, green when on */
+  label.switch { display: inline-flex; gap: 10px; align-items: center; font-size: 1.2rem; font-weight: 650; color: var(--muted); cursor: pointer; }
+  label.switch.on { color: var(--on-text); }
+  label.switch input { appearance: none; -webkit-appearance: none; margin: 0; width: 46px; height: 26px; border-radius: 13px;
+    border: 1.5px solid var(--off); background: var(--card); position: relative; cursor: pointer; flex: none; transition: background .15s, border-color .15s; }
+  label.switch input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%;
+    background: var(--off); transition: transform .15s, background .15s; }
+  label.switch input:checked { background: var(--on); border-color: var(--on); }
+  label.switch input:checked::before { transform: translateX(20px); background: #fff; }
+  label.switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cols { display: grid; grid-template-columns: minmax(300px, 1.3fr) minmax(280px, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  select, input[type=text] { width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font: inherit; }
+  input[type=text].bad { background: var(--bad); }
+  .keyrow { display: flex; gap: 8px; }
+  button { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font: inherit; cursor: pointer; white-space: nowrap; }
+  button.rec { background: var(--accent); color: #fff; border-color: var(--accent); }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  .field { margin: 0 0 10px; }
+  .field > span { display: block; font-weight: 600; margin-bottom: 4px; }
+  p.hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+  svg { width: 100%; height: auto; display: block; }
+  .zone { fill: var(--zone-off); stroke: var(--padline); stroke-dasharray: 2 1.5; stroke-width: .5; cursor: pointer; }
+  .zone.assigned { fill: var(--zone); stroke-dasharray: none; stroke-opacity: .7; }
+  .zone:hover { fill: var(--zone-hover); }
+  .zone.sel { fill: var(--zone-sel); stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: none; }
+  .zlabel { fill: var(--ink); font-size: 4.4px; pointer-events: none; text-anchor: middle; dominant-baseline: central; }
+  .zlabel.small { font-size: 3.2px; }
+  .zlabel.sel { font-weight: 700; }
+  .gestures { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; margin-top: 14px; font-size: 13px; }
+  .gestures .head { color: var(--muted); text-align: center; }
+  .gesture { min-height: 32px; padding: 4px 6px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; border: 1px dashed var(--padline); background: transparent; color: var(--ink); }
+  .gesture.assigned { background: var(--zone); border-style: solid; }
+  .gesture:hover { background: var(--zone-hover); }
+  .gesture.sel { background: var(--zone-sel); border: 1px solid var(--accent); font-weight: 700; }
+  .center { fill: var(--muted); font-size: 4.4px; text-anchor: middle; pointer-events: none; }
+  .note { font-size: 13px; color: var(--muted); }
+  input[type=range] { width: 150px; }
+  .steps { margin: 8px 0; padding-left: 22px; }
+  .steps li { margin: 0 0 8px; }
+  .steps li::marker { color: inherit; }
+  .steps li > div:first-child { display: inline-block; width: calc(100% - 118px); vertical-align: top; }
+  .steps li > button { min-width: 34px; padding-left: 8px; padding-right: 8px; }
+</style>
+</head>
+<body>
+<header><h1>EdgeFlow</h1><span id="status">Loading…</span></header>
+<main>
+  <section class="card">
+    <div class="row">
+      <label class="switch" id="enabledLabel"><input type="checkbox" role="switch" id="enabled"> <span id="enabledText">EdgeFlow is on</span></label>
+      <label class="inline">Speed
+        <select id="speed" style="width:auto"><option value="slow">Slow</option><option value="medium">Medium</option><option value="fast">Fast</option></select>
+      </label>
+      <label class="inline">Edge size <input type="range" id="edgeDepth" min="5" max="25"> <span id="edgeVal" class="note"></span></label>
+      <label class="inline">Corner size <input type="range" id="cornerSize" min="8" max="30"> <span id="cornerVal" class="note"></span></label>
+      <label class="inline"><input type="checkbox" id="allClick"> Every corner needs a click (untick: a tap is enough)</label>
+    </div>
+    <p class="hint">On Linux, a slide starts by bringing a finger in from the laptop body onto the edge (no click). Corners need a click unless you untick "Needs a click" (then a tap is enough). Corner presses and taps also reach the app under the pointer, because EdgeFlow only listens to the touchpad. Click a section on the map, or a gesture under it, to change it. Changes are saved and applied automatically.</p>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="export">Export settings…</button>
+      <button type="button" id="import">Import settings…</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint" id="apps-note" hidden>Per-app settings in this file are set up in the Windows version; on Linux the settings for all apps are used.</p>
+  </section>
+  <div class="cols">
+    <section class="card"><svg id="pad" viewBox="0 0 160 100" role="img" aria-label="Touchpad sections"></svg><div class="gestures" id="gestures"></div></section>
+    <section class="card" id="editor"></section>
+  </div>
+</main>
+<script>
+"use strict";
+const TOKEN = new URLSearchParams(location.search).get("t") || "";
+const SECTIONS = ["topLeft", "topRight", "bottomLeft", "bottomRight", "left", "right", "top", "bottom"];
+const NAMES = { left: "Left edge", right: "Right edge", top: "Top edge", bottom: "Bottom edge", topLeft: "Top-left corner", topRight: "Top-right corner", bottomLeft: "Bottom-left corner", bottomRight: "Bottom-right corner" };
+// Swipes and taps with several fingers, anywhere on the touchpad: a row per number of fingers.
+const GESTURES = ["threeFingerLeftRight", "threeFingerUpDown", "threeFingerTap", "fourFingerLeftRight", "fourFingerUpDown", "fourFingerTap", "fiveFingerLeftRight", "fiveFingerUpDown", "fiveFingerTap"];
+GESTURES.forEach((k, i) => { NAMES[k] = ["Three", "Four", "Five"][Math.floor(i / 3)] + ["-finger swipe left / right", "-finger swipe up / down", "-finger tap"][i % 3]; });
+const isGesture = k => GESTURES.includes(k);
+const isTap = k => isGesture(k) && k.endsWith("Tap");
+const isVertical = k => k === "left" || k === "right" || k.endsWith("UpDown");
+const SLIDES = [
+  ["off", "Nothing (normal touchpad)", ""], ["volume", "Volume", "Volume"], ["brightness", "Screen brightness", "Brightness"],
+  ["seek", "Seek video / audio", "Seek"], ["zoom", "Zoom in / out", "Zoom"], ["tabs", "Switch windows (Alt+Tab)", "Windows"],
+  ["tracks", "Previous / next track", "Tracks"], ["desktops", "Switch virtual desktops (Ctrl+Super+arrows)", "Desktops"], ["custom", "Custom keys…", "Keys"], ["scroll", "Scroll (like a scroll bar)", "Scroll"],
+  ["actions", "A different action each way…", "Actions"],
+];
+const CLICKS = [
+  ["none", "Nothing", ""], ["mute", "Mute / unmute", "Mute"], ["playPause", "Play / pause", "Play"], ["nextTrack", "Next track", "Next"],
+  ["prevTrack", "Previous track", "Prev"], ["screenshot", "Screenshot (Print Screen key)", "Snip"], ["taskView", "Overview (Super key)", "Overview"],
+  ["showDesktop", "Show desktop (Super+D)", "Desktop"], ["lock", "Lock the screen", "Lock"], ["notifications", "Notifications (Super+N)", "Notifs"],
+  ["windowLeft", "Window: left half of the screen", "Left"], ["windowRight", "Window: right half of the screen", "Right"],
+  ["maximize", "Window: maximize", "Max"], ["minimize", "Window: minimize", "Min"],
+  ["nextScreen", "Window: move to the next screen", "Screen"], ["closeWindow", "Window: close", "Close"],
+  ["app", "Run a program…", "App"], ["url", "Open a website…", "Url"], ["keys", "Press a shortcut…", "Keys"], ["command", "Run a command…", "Run"],
+  ["several", "Several actions…", "List"], ["wait", "Wait…", "Wait"],
+];
+const CHOICES = CLICKS.filter(c => c[0] !== "wait");
+const STEP_CHOICES = CLICKS.filter(c => c[0] !== "none" && c[0] !== "several");
+const WINDOW_ACTIONS = new Set(["windowLeft", "windowRight", "maximize", "minimize", "nextScreen", "closeWindow"]);
+const MAX_STEPS = 20;
+const NEEDS_VALUE = { app: "e.g. firefox or /usr/bin/gimp", url: "e.g. https://youtube.com", keys: "e.g. Ctrl+Shift+Esc", command: "e.g. notify-send hello", wait: "milliseconds, e.g. 500" };
+const PRESETS = [
+  ["Alt+Tab: switch windows", "Alt+Tab", "Alt+Shift+Tab", true],
+  ["Ctrl+Tab: switch browser tabs", "Ctrl+Tab", "Ctrl+Shift+Tab", false],
+  ["Ctrl+PageDown / PageUp: next / previous tab", "Ctrl+PageDown", "Ctrl+PageUp", false],
+  ["Page Up / Page Down: scroll", "PageUp", "PageDown", false],
+  ["Right / Left arrow", "Right", "Left", false],
+  ["Ctrl+Y / Ctrl+Z: redo / undo", "Ctrl+Y", "Ctrl+Z", false],
+];
+const MODS = new Set(["ctrl", "control", "cmd", "command", "shift", "alt", "opt", "option", "win", "windows", "super", "meta"]);
+const KEYNAMES = new Set(["-", "=", "[", "]", ";", "'", ",", ".", "/", "\\", "`", "return", "enter", "tab", "space", "backspace", "delete", "del", "insert", "escape", "esc",
+  "left", "up", "right", "down", "home", "end", "pageup", "pagedown", "printscreen", "prtsc", "volumeup", "volumedown", "mute", "playpause", "nexttrack", "prevtrack"]);
+
+let S = null, selected = "right", half = 0, saveTimer = null, recording = null;
+const $ = (s, r = document) => r.querySelector(s);
+
+function validShortcut(text) {
+  const parts = text.split("+").map(p => p.trim()).filter(Boolean);
+  if (!parts.length) return false;
+  const key = parts.pop().toLowerCase();
+  if (!parts.every(p => MODS.has(p.toLowerCase()))) return false;
+  return /^[a-z0-9]$/.test(key) || /^f([1-9]|1\d|2[0-4])$/.test(key) || KEYNAMES.has(key);
+}
+
+function section(key) {
+  if (!S.sections[key]) S.sections[key] = { slide: "off", clicks: [], holdModifiers: false };
+  const s = S.sections[key];
+  s.clicks = s.clicks || [];
+  return s;
+}
+// Corner editor slots: 0-2 are 1-3 clicks, HOLD_SLOT is press and hold (`longPress`).
+const HOLD_SLOT = 3;
+const peekSlot = (s, i) => (i === HOLD_SLOT ? s.longPress : (s.clicks || [])[i]) || { do: "none" };
+function slot(s, i) {
+  if (i === HOLD_SLOT) return s.longPress || (s.longPress = { do: "none" });
+  s.clicks = s.clicks || [];
+  while (s.clicks.length <= i) s.clicks.push({ do: "none" });
+  return s.clicks[i];
+}
+const cornerActions = s => [...s.clicks, peekSlot(s, HOLD_SLOT)].filter(c => c.do && c.do !== "none");
+const CORNERS = new Set(["topLeft", "topRight", "bottomLeft", "bottomRight"]);
+const isCorner = k => CORNERS.has(k);
+
+function bounds(k) {
+  const c = S.cornerSize, d = S.edgeDepth;
+  return ({
+    topLeft: { x: 0, y: 1 - c, w: c, h: c }, topRight: { x: 1 - c, y: 1 - c, w: c, h: c },
+    bottomLeft: { x: 0, y: 0, w: c, h: c }, bottomRight: { x: 1 - c, y: 0, w: c, h: c },
+    left: { x: 0, y: c, w: d, h: 1 - 2 * c }, right: { x: 1 - d, y: c, w: d, h: 1 - 2 * c },
+    top: { x: c, y: 1 - d, w: 1 - 2 * c, h: d }, bottom: { x: c, y: 0, w: 1 - 2 * c, h: d },
+  })[k];
+}
+
+// Split edges: the edge's own settings cover the top (left/right edges) or left (top/bottom) half,
+// `secondHalf` the other half.
+const isSplit = k => !isCorner(k) && !isGesture(k) && !!section(k).secondHalf;
+const halfOf = (k, h) => (h && isSplit(k) ? section(k).secondHalf : section(k));
+const HALF_NAMES = k => (k === "left" || k === "right" ? ["Top half", "Bottom half"] : ["Left half", "Right half"]);
+function halfBounds(k, h) {
+  const b = bounds(k);
+  if (k === "left" || k === "right") return { ...b, y: h ? b.y : b.y + b.h / 2, h: b.h / 2 };
+  return { ...b, x: h ? b.x + b.w / 2 : b.x, w: b.w / 2 };
+}
+function setSplit(k, on) {
+  const s = section(k);
+  if (!on) { delete s.secondHalf; return; }
+  if (s.secondHalf) return;
+  const copy = { slide: s.slide };
+  for (const f of ["forward", "back", "holdModifiers", "reverse", "momentum"]) if (s[f] !== undefined) copy[f] = s[f];
+  if (s.clicks.length) copy.clicks = JSON.parse(JSON.stringify(s.clicks));
+  s.secondHalf = copy;
+}
+
+function summary(k, h = 0) {
+  const s = section(k);
+  if (!isCorner(k) && !isTap(k)) return (SLIDES.find(x => x[0] === halfOf(k, h).slide) || [])[2] || "";
+  const used = cornerActions(s);
+  if (!used.length) return "";
+  const short = (CLICKS.find(x => x[0] === used[0].do) || [])[2] || "";
+  return used.length === 1 ? short : `${short} +${used.length - 1}`;
+}
+
+function assigned(k) {
+  const s = section(k);
+  if (isTap(k)) return peekSlot(s, 0).do !== "none";
+  return isCorner(k) ? cornerActions(s).length > 0 : s.slide !== "off" || (!!s.secondHalf && s.secondHalf.slide !== "off");
+}
+
+function renderPad() {
+  const svg = $("#pad");
+  let out = `<rect x="1" y="1" width="158" height="98" rx="7" fill="var(--pad)" stroke="var(--padline)" stroke-width="1"/>`;
+  const pieces = [];
+  for (const k of SECTIONS) {
+    if (isSplit(k)) pieces.push([k, 0, halfBounds(k, 0)], [k, 1, halfBounds(k, 1)]);
+    else pieces.push([k, 0, bounds(k)]);
+  }
+  for (const [k, hf, b] of pieces) {
+    const x = b.x * 160 + 1, y = (1 - b.y - b.h) * 100 + 1, w = b.w * 160 - 2, h = b.h * 100 - 2;
+    if (w <= 0 || h <= 0) continue;
+    const split = isSplit(k);
+    const sel = k === selected && (!split || hf === half);
+    const on = split ? halfOf(k, hf).slide !== "off" : assigned(k);
+    const cls = ["zone", on ? "assigned" : "", sel ? "sel" : ""].join(" ");
+    const title = split ? `${NAMES[k]}, ${HALF_NAMES(k)[hf].toLowerCase()}` : NAMES[k];
+    out += `<rect class="${cls}" data-k="${k}" data-half="${hf}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"><title>${title}</title></rect>`;
+    const text = summary(k, hf);
+    if (text) {
+      const cx = x + w / 2, cy = y + h / 2;
+      const rot = k === "left" ? -90 : k === "right" ? 90 : 0;
+      const small = isCorner(k) ? " small" : "";
+      out += `<text class="zlabel${small}${sel ? " sel" : ""}" transform="rotate(${rot} ${cx} ${cy})" x="${cx}" y="${cy}">${text}</text>`;
+    }
+  }
+  out += `<text class="center" x="80" y="51">Normal touchpad</text>`;
+  svg.innerHTML = out;
+  renderGestures();
+}
+
+// What a gesture does, for its cell. There is room for the shortcut itself.
+const brief = c => (c.do === "keys" && c.value ? c.value : (CLICKS.find(x => x[0] === c.do) || [])[2] || "");
+function gestureSummary(k) {
+  const s = section(k);
+  if (isTap(k)) return brief(peekSlot(s, 0));
+  // in reading order: left / right, up / down
+  if (s.slide === "actions") return (isVertical(k) ? [0, 1] : [1, 0]).map(i => brief(peekSlot(s, i))).filter(Boolean).join(" / ");
+  return s.slide === "custom" && s.forward ? s.forward : summary(k);
+}
+
+function renderGestures() {
+  let h = `<span></span><span class="head">Swipe left / right</span><span class="head">Swipe up / down</span><span class="head">Tap</span>`;
+  GESTURES.forEach((k, i) => {
+    if (i % 3 === 0) h += `<span>${i / 3 + 3} fingers</span>`;
+    const text = gestureSummary(k);
+    h += `<button type="button" class="gesture${assigned(k) ? " assigned" : ""}${k === selected ? " sel" : ""}" data-k="${k}" aria-pressed="${k === selected}" aria-label="${NAMES[k]}${text ? ": " + esc(text) : ""}">${esc(text)}</button>`;
+  });
+  $("#gestures").innerHTML = h;
+}
+
+function option(list, value) {
+  return list.map(([v, label]) => `<option value="${v}"${v === value ? " selected" : ""}>${label}</option>`).join("");
+}
+
+function clickChoice(s, i) {
+  const c = peekSlot(s, i);
+  let h = `<select data-slot="${i}" class="act">${option(CHOICES, c.do || "none")}</select>${valueBox(c, i)}`;
+  if (c.do === "several") {
+    const steps = c.steps || [];
+    h += `<ol class="steps">${steps.map((step, j) => `<li><div><select data-slot="${i}" data-step="${j}" class="act" aria-label="Action ${j + 1}">${option(STEP_CHOICES, step.do)}</select>${valueBox(step, i, j)}</div>
+      <button type="button" data-move="-1" data-slot="${i}" data-step="${j}" aria-label="Move action ${j + 1} up" title="Move up"${j ? "" : " disabled"}>↑</button>
+      <button type="button" data-move="1" data-slot="${i}" data-step="${j}" aria-label="Move action ${j + 1} down" title="Move down"${j + 1 < steps.length ? "" : " disabled"}>↓</button>
+      <button type="button" data-move="0" data-slot="${i}" data-step="${j}" aria-label="Remove action ${j + 1}" title="Remove">✕</button></li>`).join("")}</ol>
+      <button type="button" data-add="${i}"${steps.length < MAX_STEPS ? "" : " disabled"}>Add an action</button>
+      <p class="hint">They run one after another. Put a Wait after starting a program, so it is ready for the next action.</p>`;
+  }
+  return h;
+}
+function valueBox(c, i, j = "") {
+  if (!NEEDS_VALUE[c.do]) return "";
+  const box = `<input type="text" id="val${i}-${j}" data-val="${i}" data-step="${j}" class="val" placeholder="${NEEDS_VALUE[c.do]}" value="${esc(c.value || "")}" spellcheck="false">`;
+  return `<div class="keyrow" style="margin-top:6px">${box}${c.do === "keys" ? `<button type="button" data-rec="val${i}-${j}">Record</button>` : ""}</div>`;
+}
+// The action a control in the editor belongs to: a slot, or one step of its list.
+const peekAction = (s, d) => (d.step ? (peekSlot(s, +(d.slot ?? d.val)).steps || [])[+d.step] : peekSlot(s, +(d.slot ?? d.val))) || { do: "none" };
+function windowHint(s, slots) {
+  const used = slots.map(i => peekSlot(s, i)).flatMap(c => (c.do === "several" ? c.steps || [] : [c]));
+  return used.some(c => WINDOW_ACTIONS.has(c.do)) ? `<p class="hint">Window actions press your desktop's default shortcuts (GNOME's or KDE's). If you changed those, use "Press a shortcut" instead.</p>` : "";
+}
+
+function renderEditor() {
+  const ed = $("#editor"), split = isSplit(selected);
+  if (!split) half = 0;
+  const s = isCorner(selected) ? section(selected) : halfOf(selected, half);
+  let h = `<h2>${NAMES[selected]}${split ? ", " + HALF_NAMES(selected)[half].toLowerCase() : ""}</h2>`;
+  if (isTap(selected)) {
+    h += `<div class="field"><span>A quick tap with these fingers:</span>${clickChoice(s, 0)}</div>${windowHint(s, [0])}`;
+    h += `<p class="hint">Touch the touchpad with all the fingers and lift them again, without pressing it down or moving them.</p>`;
+  } else if (!isCorner(selected)) {
+    if (!isGesture(selected)) h += `<label class="inline"><input type="checkbox" id="split"${split ? " checked" : ""}> Split in two halves, each with its own action</label>`;
+    if (split) h += `<div class="field" style="margin-top:8px"><select id="half">${HALF_NAMES(selected).map((n, i) => `<option value="${i}"${i === half ? " selected" : ""}>${n}</option>`).join("")}</select></div>`;
+    h += `<div class="field" style="margin-top:8px"><span>${isGesture(selected) ? "Swiping with these fingers" : "Sliding along this " + (split ? "half" : "edge")} controls:</span><select id="slide">${option(SLIDES, s.slide)}</select></div>`;
+    if (s.slide === "custom") {
+      const vertical = isVertical(selected);
+      const verb = isGesture(selected) ? "Swipe " : "Slide ";
+      const [a, b] = (vertical ? ["up", "down"] : ["right", "left"]).map(d => verb + d);
+      h += `<div class="field"><span>Preset</span><select id="preset"><option value="">Choose a preset…</option>${PRESETS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("")}</select></div>`;
+      h += `<div class="field"><span>${a} presses:</span><div class="keyrow"><input type="text" id="fwd" value="${esc(s.forward || "")}" spellcheck="false"><button data-rec="fwd">Record</button></div></div>`;
+      h += `<div class="field"><span>${b} presses:</span><div class="keyrow"><input type="text" id="back" value="${esc(s.back || "")}" spellcheck="false"><button data-rec="back">Record</button></div></div>`;
+      h += `<label class="inline"><input type="checkbox" id="hold"${s.holdModifiers ? " checked" : ""}> Hold shared modifiers while ${isGesture(selected) ? "swiping" : "sliding"}</label>`;
+      h += `<p class="hint">Click Record, then press the keys. Your desktop keeps some combos (Alt+Tab, Super+…) to itself, so type those instead, like Alt+Tab or Ctrl+Super+Right. ${isGesture(selected) ? "" : "Each step of the slide presses the shortcut once. "}"Hold shared modifiers" keeps Alt down until you lift your finger, like holding Alt while pressing Tab.</p>`;
+    }
+    const vertical = isVertical(selected);
+    if (s.slide === "actions") {
+      const verb = isGesture(selected) ? "Swipe " : "Slide ";
+      (vertical ? ["up", "down"] : ["right", "left"]).forEach((way, i) => { h += `<div class="field"><span>${verb + way}:</span>${clickChoice(s, i)}</div>`; });
+      h += windowHint(s, [0, 1]);
+    }
+    const direction = s.slide === "scroll"
+      ? (vertical
+        ? (s.reverse ? "Slide up to scroll down, down to scroll up, like moving the page itself." : "Slide up to scroll up, down to scroll down, like dragging a scroll bar.")
+        : (s.reverse ? "Slide right to scroll left, left to scroll right." : "Slide right to scroll right, left to scroll left.")) + " The window under the pointer scrolls."
+      : (vertical ? "Slide up for more / next, down for less / previous." : "Slide right for forward / next, left for back / previous.");
+    if (s.slide !== "actions") h += `<p class="hint">${isGesture(selected) ? direction.replaceAll("Slide", "Swipe") : direction}</p>`;
+    if (s.slide === "scroll") {
+      h += `<label class="inline"><input type="checkbox" id="reverse"${s.reverse ? " checked" : ""}> Reverse direction (natural scrolling)</label><br>`;
+      h += `<label class="inline"><input type="checkbox" id="momentum"${s.momentum !== false ? " checked" : ""}> Keep scrolling after a quick flick</label>`;
+    }
+    if (isGesture(selected) && ["tracks", "desktops", "custom"].includes(s.slide) && !(s.slide === "custom" && s.holdModifiers)) {
+      h += `<label class="inline" style="margin-top:8px"><input type="checkbox" id="repeat"${s.repeat ? " checked" : ""}> Repeat for as long as the fingers move</label><p class="hint">Unticked, one swipe presses it once.</p>`;
+    }
+    if (split) h += `<p class="hint">A slide keeps the action of the half it started in.</p>`;
+  } else {
+    const click = needsClick(selected);
+    h += `<label class="inline"><input type="checkbox" id="needsClick"${click ? " checked" : ""}> Needs a click (untick: a tap is enough)</label>`;
+    h += `<p class="field"><span>${click ? "Press this corner until the touchpad clicks:" : "Tap this corner:"}</span></p>`;
+    const [one, many, hold] = click ? ["1 click", " clicks", "Press and hold"] : ["1 tap", " taps", "Touch and hold"];
+    for (let i = 0; i <= HOLD_SLOT; i++) {
+      h += `<div class="field"><span>${i === HOLD_SLOT ? hold : i === 0 ? one : i + 1 + many}</span>${clickChoice(s, i)}</div>`;
+    }
+    h += windowHint(s, [0, 1, 2, HOLD_SLOT]);
+    h += click
+      ? `<p class="hint">This corner reacts only to a real press, never to a tap. Press and hold means keeping the touchpad pressed for half a second; on Linux the app under the pointer also sees that press. Untick "Needs a click" if your touchpad doesn't click here (many only click near the bottom).</p>`
+      : `<p class="hint">A tap is a quick touch that doesn't move away. Touch and hold means resting the finger still for half a second. On Linux the app under the pointer also sees the tap. Unused corners stay a normal touchpad.</p>`;
+  }
+  if (isGesture(selected)) {
+    h += GESTURES.indexOf(selected) < 6
+      ? `<p class="hint">Works anywhere on the touchpad. GNOME, KDE and other desktops have their own gestures with three and four fingers, and EdgeFlow can't stop them: both will react unless you turn those off.</p>`
+      : `<p class="hint">Works anywhere on the touchpad, if it can tell five fingers apart; some stop at three or four.</p>`;
+  }
+  ed.innerHTML = h;
+  ed.querySelectorAll("input.val").forEach(markBad);
+  ["fwd", "back"].forEach(id => { const el = $("#" + id); if (el) markBad(el); });
+}
+
+function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+
+function markBad(el) {
+  const kind = el.dataset.val === undefined ? "keys" : peekAction(editing(), el.dataset).do;
+  const ok = kind === "keys" ? validShortcut(el.value) : kind === "wait" ? /^\d+\s*(ms)?$/.test(el.value.trim()) : true;
+  el.classList.toggle("bad", el.value.trim() !== "" && !ok);
+}
+// What the editor shows: a section, or the chosen half of a split edge.
+const editing = () => (isCorner(selected) ? section(selected) : halfOf(selected, half));
+
+function status(text, bad) { const s = $("#status"); s.textContent = text; s.className = bad ? "err" : ""; }
+
+function changed() {
+  renderPad();
+  status("Saving…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 350);
+}
+
+async function save() {
+  try {
+    const r = await fetch("/api/settings", { method: "PUT", headers: { "X-EdgeFlow-Token": TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(S) });
+    status(r.ok ? "Saved. Changes apply within a second." : "Could not save: " + (await r.text()), !r.ok);
+  } catch (e) { status("Could not save: " + e, true); }
+}
+
+async function load() {
+  try {
+    const r = await fetch("/api/settings", { headers: { "X-EdgeFlow-Token": TOKEN } });
+    if (!r.ok) throw new Error(r.status === 403 ? "open this page with the link `edgeflow settings` prints (it contains a one-time key)" : await r.text());
+    S = await r.json();
+    status("Loaded.");
+    renderAll();
+  } catch (e) { status("Could not load settings: " + e.message, true); }
+}
+
+const CORNER_KEYS = [...CORNERS];
+// Corners need a click unless the section says otherwise (edges on Linux always slide in).
+function needsClick(k) { return section(k).needsClick !== false; }
+function showAllClick() {
+  const n = CORNER_KEYS.filter(needsClick).length, box = $("#allClick");
+  box.checked = n === CORNER_KEYS.length;
+  box.indeterminate = n > 0 && n < CORNER_KEYS.length;
+}
+
+function renderAll() {
+  $("#enabled").checked = !!S.enabled; showEnabled();
+  $("#speed").value = S.speed || "medium";
+  $("#edgeDepth").value = Math.round(S.edgeDepth * 100); $("#edgeVal").textContent = Math.round(S.edgeDepth * 100) + "%";
+  $("#cornerSize").value = Math.round(S.cornerSize * 100); $("#cornerVal").textContent = Math.round(S.cornerSize * 100) + "%";
+  $("#apps-note").hidden = !(S.apps && S.apps.length); // per-app settings are kept as they are
+  showAllClick(); renderPad(); renderEditor();
+}
+
+// ---- events ----
+$("#allClick").onchange = () => {
+  // ticked -> nothing needs a click; empty or mixed -> every corner does
+  const click = !CORNER_KEYS.every(needsClick);
+  for (const k of CORNER_KEYS) { if (click) delete section(k).needsClick; else section(k).needsClick = false; }
+  showAllClick(); changed(); renderEditor();
+};
+$("#enabled").onchange = e => { S.enabled = e.target.checked; showEnabled(); changed(); };
+function showEnabled() {
+  $("#enabledText").textContent = S.enabled ? "EdgeFlow is on" : "EdgeFlow is off";
+  $("#enabledLabel").classList.toggle("on", !!S.enabled);
+}
+$("#export").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: "application/json" }));
+  a.download = "edgeflow-settings.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$("#import").onclick = () => $("#importFile").click();
+$("#importFile").onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = ""; // choosing the same file again counts too
+  if (file) importSettings(await file.text());
+};
+// Settings from someone else can start programs, so the question names them.
+function opensIn(value, out = []) {
+  if (Array.isArray(value)) value.forEach(v => opensIn(v, out));
+  else if (value && typeof value === "object") {
+    if (["app", "command", "url"].includes(value.do) && value.value && !out.includes(value.value)) out.push(String(value.value));
+    Object.values(value).forEach(v => opensIn(v, out));
+  }
+  return out;
+}
+async function importSettings(text) {
+  let list;
+  try { list = opensIn(JSON.parse(text)); } catch (e) { status("Not imported. The file has an error: " + e.message, true); return; }
+  let q = "Replace all your settings with the ones in this file?\n\nA copy of yours is kept as settings.before-import.json, next to settings.json.";
+  if (list.length) {
+    q += "\n\nThe new settings can open or run the following. Only go on if you trust where the file came from:\n" + list.slice(0, 12).map(x => "\n• " + (x.length > 150 ? x.slice(0, 150) + "…" : x).replace(/[\u0000-\u001f]/g, " ")).join("");
+    if (list.length > 12) q += `\n• and ${list.length - 12} more`;
+  }
+  if (!confirm(q)) return;
+  clearTimeout(saveTimer);
+  await save(); // an edit that was about to be saved belongs in the copy
+  try {
+    const r = await fetch("/api/import", { method: "POST", headers: { "X-EdgeFlow-Token": TOKEN, "Content-Type": "application/json" }, body: text });
+    if (!r.ok) { status("Not imported. " + (await r.text()), true); return; }
+    await load();
+    status("Imported. Changes apply within a second.");
+  } catch (e) { status("Not imported: " + e, true); }
+}
+$("#speed").onchange = e => { S.speed = e.target.value; changed(); };
+$("#edgeDepth").oninput = e => { S.edgeDepth = e.target.value / 100; $("#edgeVal").textContent = e.target.value + "%"; changed(); };
+$("#cornerSize").oninput = e => { S.cornerSize = e.target.value / 100; $("#cornerVal").textContent = e.target.value + "%"; changed(); };
+$("#pad").onclick = e => {
+  const el = e.target.closest("[data-k]");
+  if (el) { selected = el.dataset.k; half = +el.dataset.half || 0; renderPad(); renderEditor(); }
+};
+
+$("#gestures").onclick = e => {
+  const k = e.target.closest("[data-k]")?.dataset.k;
+  if (!k) return;
+  selected = k; half = 0; renderPad(); renderEditor();
+  $(`#gestures [data-k="${k}"]`).focus(); // it was drawn again
+};
+
+$("#editor").addEventListener("change", e => {
+  const t = e.target, s = isCorner(selected) ? section(selected) : halfOf(selected, half);
+  if (t.id === "split") { setSplit(selected, t.checked); half = 0; changed(); renderEditor(); }
+  else if (t.id === "half") { half = +t.value; renderPad(); renderEditor(); }
+  else if (t.id === "slide") {
+    s.slide = t.value;
+    if (t.value === "custom" && !(s.forward || "").trim() && !(s.back || "").trim()) { s.forward = "Ctrl+Tab"; s.back = "Ctrl+Shift+Tab"; s.holdModifiers = false; }
+    changed(); renderEditor();
+  } else if (t.id === "preset" && t.value !== "") {
+    const [, f, b, hold] = PRESETS[+t.value];
+    s.forward = f; s.back = b; s.holdModifiers = hold; changed(); renderEditor();
+  } else if (t.id === "hold") { s.holdModifiers = t.checked; changed(); if (isGesture(selected)) renderEditor(); }
+  else if (t.id === "repeat") { if (t.checked) s.repeat = true; else delete s.repeat; changed(); }
+  else if (t.id === "reverse") { if (t.checked) s.reverse = true; else delete s.reverse; changed(); renderEditor(); }
+  else if (t.id === "momentum") { if (t.checked) delete s.momentum; else s.momentum = false; changed(); }
+  else if (t.id === "needsClick") {
+    const c = section(selected);
+    if (t.checked) delete c.needsClick; else c.needsClick = false;
+    showAllClick(); changed(); renderEditor();
+  }
+  else if (t.classList.contains("act")) {
+    const whole = slot(s, +t.dataset.slot), c = t.dataset.step ? whole.steps[+t.dataset.step] : whole;
+    // a new list starts with what was set before
+    if (t.value === "several" && !(c.steps || []).length) c.steps = c.do && c.do !== "none" ? [{ do: c.do, value: c.value }] : [];
+    if (c.do !== t.value) delete c.value;
+    c.do = t.value;
+    if (c.do === "wait") c.value = "500";
+    changed(); renderEditor();
+  }
+});
+$("#editor").addEventListener("input", e => {
+  const t = e.target, s = isCorner(selected) ? section(selected) : halfOf(selected, half);
+  if (t.id === "fwd" || t.id === "back") { s[t.id === "fwd" ? "forward" : "back"] = t.value.trim() || undefined; markBad(t); changed(); }
+  else if (t.classList.contains("val")) {
+    const c = slot(s, +t.dataset.val);
+    (t.dataset.step ? c.steps[+t.dataset.step] : c).value = t.value.trim() || undefined; markBad(t); changed();
+  }
+});
+$("#editor").addEventListener("click", e => {
+  const b = e.target.closest("[data-add], [data-move]");
+  if (b) {
+    const i = +(b.dataset.add ?? b.dataset.slot), c = slot(editing(), i), steps = c.steps || (c.steps = []);
+    let at = steps.length;
+    if (b.dataset.add !== undefined) steps.push({ do: "keys" });
+    else {
+      const j = +b.dataset.step, by = +b.dataset.move;
+      const [step] = steps.splice(j, 1);
+      if (by) steps.splice(j + by, 0, step);
+      at = by ? j + by : Math.min(j, steps.length - 1);
+    }
+    changed(); renderEditor();
+    ($(`#editor select[data-slot="${i}"][data-step="${at}"]`) || $(`[data-add="${i}"]`)).focus();
+    return;
+  }
+  const id = e.target.dataset?.rec;
+  if (!id) return;
+  const input = $("#" + id);
+  if (recording === input) { stopRecording(); return; }
+  stopRecording();
+  recording = input; e.target.textContent = "Press keys…"; e.target.classList.add("rec"); input.focus();
+});
+function stopRecording() {
+  recording = null;
+  document.querySelectorAll("[data-rec]").forEach(b => { b.textContent = "Record"; b.classList.remove("rec"); });
+}
+
+const CODE_NAMES = { Minus: "-", Equal: "=", BracketLeft: "[", BracketRight: "]", Semicolon: ";", Quote: "'", Comma: ",", Period: ".", Slash: "/", Backslash: "\\", Backquote: "`",
+  Enter: "Enter", Tab: "Tab", Space: "Space", Backspace: "Backspace", Delete: "Delete", Insert: "Insert", Escape: "Esc", ArrowLeft: "Left", ArrowRight: "Right",
+  ArrowUp: "Up", ArrowDown: "Down", Home: "Home", End: "End", PageUp: "PageUp", PageDown: "PageDown", PrintScreen: "PrintScreen" };
+function keyName(code) {
+  if (/^Key[A-Z]$/.test(code)) return code.slice(3);
+  if (/^Digit\d$/.test(code)) return code.slice(5);
+  if (/^F([1-9]|1\d|2[0-4])$/.test(code)) return code;
+  return CODE_NAMES[code] || null;
+}
+document.addEventListener("keydown", e => {
+  if (!recording) return;
+  e.preventDefault(); e.stopPropagation();
+  if (["ControlLeft", "ControlRight", "ShiftLeft", "ShiftRight", "AltLeft", "AltRight", "MetaLeft", "MetaRight", "OS"].includes(e.code)) return;
+  const name = keyName(e.code);
+  if (!name) return;
+  const parts = [];
+  if (e.ctrlKey) parts.push("Ctrl"); if (e.altKey) parts.push("Alt"); if (e.shiftKey) parts.push("Shift"); if (e.metaKey) parts.push("Win");
+  parts.push(name);
+  const input = recording;
+  stopRecording();
+  input.value = parts.join("+");
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}, true);
+
+load();
+</script>
+</body>
+</html>

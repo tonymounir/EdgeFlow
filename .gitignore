@@ -1,0 +1,9 @@
+# build output
+/target
+/publish
+
+# editor / OS
+.vs/
+.vscode/
+*.pdb
+Thumbs.db
