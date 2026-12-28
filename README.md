@@ -79,6 +79,12 @@ The Windows release includes the embedded guide. The inherited Linux source is o
 
 Run `node tools/build-site.cjs` from the repository root after changing the app version or lessons. Commit the regenerated `docs/` files for GitHub Pages. The site reuses the desktop guide’s lesson definitions and animation renderer.
 
+## Support EdgeFlow
+
+If EdgeFlow makes your touchpad easier to use, you can support development with a one-time donation to Tony Mounir. EdgeFlow is free to use, and donations are optional.
+
+**[Donate with PayPal](<https://paypal.me/TonyMonire>)**
+
 ## License
 
 EdgeFlow is developed and maintained by **Tony Mounir** and distributed under the [MIT License](LICENSE).
