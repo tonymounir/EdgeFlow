@@ -2,7 +2,7 @@
 name = "edgeflow"
 authors = ["tonymounir"]
 repository = "https://github.com/tonymounir/EdgeFlow"
-version = "0.10.3"
+version = "0.10.4"
 edition = "2021"
 description = "Assign controls to the edges and corners of your touchpad (Windows and Linux)"
 license = "MIT"

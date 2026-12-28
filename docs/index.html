@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Windows Touchpad Gestures | EdgeFlow</title><meta name="description" content="Try Mac-style three-finger drag, volume and brightness edge controls, and per-app shortcuts. Download EdgeFlow for free on Windows x64.">
+<link rel="canonical" href="https://tonymounir.github.io/EdgeFlow/"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="site.css">
+<meta property="og:title" content="Custom Windows Touchpad Gestures | EdgeFlow"><meta property="og:description" content="Try Mac-style three-finger drag, volume and brightness edge controls, and per-app shortcuts. Download EdgeFlow for free on Windows x64."><meta property="og:url" content="https://tonymounir.github.io/EdgeFlow/"><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","url":"https://tonymounir.github.io/EdgeFlow/","description":"Try Mac-style three-finger drag, volume and brightness edge controls, and per-app shortcuts. Download EdgeFlow for free on Windows x64.","@type":"SoftwareApplication","name":"EdgeFlow","operatingSystem":"Windows x64","applicationCategory":"UtilitiesApplication","author":{"@type":"Person","name":"Tony Mounir"},"softwareVersion":"0.10.4","downloadUrl":"https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip","license":"https://github.com/tonymounir/EdgeFlow/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="preview.js"></script></head>
+<body><header><a class="brand" href="./"><img width="38" height="38" src="icon.svg" alt="">EdgeFlow</a><nav><a href="gestures.html">Gestures</a><a href="./#setup">Setup</a><a href="https://github.com/tonymounir/EdgeFlow">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">WINDOWS X64 &nbsp; / &nbsp; FREE &amp; OPEN SOURCE</div>
+<h1>Custom Windows<br>touchpad gestures</h1>
+<p>Drag windows with three fingers. Slide along the left edge for volume or the right for brightness. EdgeFlow turns your Windows Precision Touchpad into a set of shortcuts you can change for each app.</p>
+<a class="cta" href="https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip">↓ &nbsp; Download for Windows</a>
+<small>v0.10.4 · Unsigned ZIP · <a href="https://github.com/tonymounir/EdgeFlow/releases/latest">Verify the checksum</a></small></div>
+<div><div class="pad" id="preview"><div class="line"><strong id="result">Drag the window</strong><button id="play">Play</button></div>
+<svg viewBox="0 0 520 302" role="img" aria-label="Animated touchpad with one dot per finger">
+<defs><linearGradient id="metal" x2=".25" y2="1"><stop stop-color="#ecf3f5"/><stop offset="1" stop-color="#b7cbd0"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#087c70"/></marker></defs>
+<rect x="44" y="23" width="432" height="262" rx="22" fill="#071e27"/><rect x="44" y="16" width="432" height="262" rx="22" fill="url(#metal)" stroke="#fff" stroke-width="2"/>
+<rect x="87" y="42" width="346" height="210" rx="15" fill="none" stroke="#536a713b" stroke-dasharray="5 6"/>
+<g id="zone"></g><g id="paths"></g><g id="dots"></g></svg>
+<div class="track"><i></i></div><div class="line"><span id="phase">Place fingers</span><span id="method">3 fingers · move together</span></div></div><div class="choices"><button data-id="0" aria-pressed="false">Drag</button><button data-id="23" aria-pressed="false">Volume</button><button data-id="24" aria-pressed="false">Brightness</button><button data-id="3" aria-pressed="false">Task View</button></div>
+<p id="tip">Point at a title bar first. Move three fingers together without clicking. Lift a finger to drop. Start over text to select it instead.</p></div></section>
+<section id="setup"><div class="eyebrow">GET STARTED</div><h2>How do I enable three-finger drag?</h2>
+<ol><li>Extract the ZIP to a folder you plan to keep. This build is unsigned. Windows may show a warning. Only run a copy you trust.</li>
+<li>In Windows Touchpad settings, set <b>Three-finger gestures → Swipes</b> to <b>Nothing</b> to prevent duplicate actions.</li>
+<li>Run <b>EdgeFlow.exe</b> as a standard user. Select a movement cell in the three-finger row and enable <b>Three-finger drag in all apps</b>.</li>
+<li>Place your pointer on a window title bar. Move three fingers together, then lift to drop the window.</li></ol>
+<a href="gestures.html#drag-and-drop">See the drag demonstration →</a></section>
+<section><h2>Which gesture profile should I use?</h2><p>Choose one three-finger mode at a time. Export your settings first because importing a profile replaces your mappings.</p>
+<table><thead><tr><th>Goal</th><th>Included profile</th><th>Try it</th></tr></thead><tbody>
+<tr><td>Move windows or select text</td><td>Mac-and-iPad.json</td><td><a href="gestures.html#drag-and-drop">Drag</a></td></tr>
+<tr><td>Switch apps, open Start or search</td><td>iPad-navigation.json</td><td><a href="gestures.html#app-switcher">Task View</a></td></tr></tbody></table>
+<a href="gestures.html">Explore all 46 animated lessons →</a></section>
+<section><h2>Will EdgeFlow work on my laptop?</h2><p>You need x64 Windows and a Precision Touchpad. Check the orange dots on the dashboard to see how many fingers your hardware reports. Brightness control requires a supported built-in display.</p>
+<h3>Do I need EdgeFlow to switch desktops?</h3><p>Windows already supports desktop switching. Use EdgeFlow for extra actions like <a href="gestures.html#split-an-edge">splitting an edge</a> or <a href="gestures.html#browser-history">browser history shortcuts</a>.</p>
+<h3>How do I stop or remove it?</h3><p>Closing the window leaves gestures running. Disable Start with Windows, quit from the tray, and remove the extracted folder. Profiles stay in <code>%APPDATA%\EdgeFlow</code>.</p></section></main>
+<footer>Developed by <a href="https://github.com/tonymounir">Tony Mounir</a> · <a href="https://github.com/tonymounir/EdgeFlow/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/tonymounir/EdgeFlow/issues">Report an issue</a></footer></body></html>

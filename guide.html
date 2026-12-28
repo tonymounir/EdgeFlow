@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5uokJ8yhz1SH7FEnjfvyj69xigna9TsF11O/axKJD/E='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8UEvNQvNZuvbKeg0p4dNeEi5ygg++glm88fmIAYBGSU='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>EdgeFlow · Touchpad studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#162831;font:15px/1.5 "Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;border-radius:10px;padding:10px 14px;font-weight:550;text-align:left}button:hover{background:#e9f1f2}button:focus-visible,select:focus-visible{outline:3px solid #12ac99}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em}h2{font-size:22px;letter-spacing:-.035em}small,.muted{color:#596c77;font-size:13px}header,nav,.row,.split,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split,header,footer{justify-content:space-between}header{padding:16px 4%;background:#fff;border-bottom:1px solid #dce3e7}.logo{font-size:22px;font-weight:700;letter-spacing:-1px}.mark{width:34px;height:28px;background:#123943;border:3px solid #123943;border-radius:8px;box-shadow:inset 0 0 0 2px #68ead1;position:relative}.mark:after{content:"";position:absolute;background:#68ead1;width:7px;height:7px;bottom:4px;right:4px;border-radius:50%}nav button[aria-pressed=true],.primary{background:#103a40;color:white}.primary:hover{background:#19565d}main{width:92%;max-width:1190px;margin:28px auto 48px}.grid{display:grid;grid-template-columns:minmax(275px, .85fr) minmax(0,2fr);gap:22px;align-items:start;margin-top:20px}aside,article,.box{background:white;border:1px solid #dfe6e8;border-radius:20px;padding:18px;box-shadow:0 5px 15px #152b3505}aside{padding:10px}aside button{display:flex;width:100%;align-items:center;gap:12px;padding:10px 12px}aside button[aria-pressed=true]{background:#dbf6ef;color:#07584d}aside small{display:block;font-weight:400}aside b{width:32px;height:32px;background:#f0f4f5;display:grid;place-items:center;border-radius:9px;font-size:17px}aside button[aria-pressed=true] b{background:#107b6d;color:white}.label{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px;color:#537079}aside .label{padding:14px 12px 5px}article{position:sticky;top:12px;padding:0;overflow:hidden}.intro{padding:20px 24px 14px}.stage{margin:0 16px;border-radius:14px;background:radial-gradient(ellipse at top,#274c59,#102731 75%);color:#f4fffc;text-align:center;padding:16px 0 8px}.stage svg{display:block;width:100%;height:clamp(220px,32vh,350px)}.stage .label{color:#92e2d4}.stage strong{font-size:19px;display:block}.action{padding:15px 24px;min-height:92px}.action p{margin-top:4px;max-width:74ch}footer{border-top:1px solid #e4eaec;padding:12px 18px}.tag{display:inline-block;background:#e6f5f1;color:#09695b;border-radius:30px;font-size:12px;padding:5px 12px;font-weight:600}.track{background:#32525b;height:3px;margin:0 6%;overflow:hidden}.track i{display:block;background:#67ebcd;height:100%;width:0}.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:20px 0}.box{padding:22px}.box p{margin:9px 0;color:#435963}.box h3{font-size:17px}select,input[type=file]{max-width:100%;border:1px solid #cedadd;padding:8px;border-radius:9px;background:white}label{display:block;margin-top:12px}label select{display:block;width:100%;margin-top:5px}input{accent-color:#107b6d}a{color:#09695b}.hidden,[hidden]{display:none!important}#mobile{display:none}
@@ -11,6 +11,11 @@ body{background:#151f2b;color:#f0f7fa}header,article,aside,.box,.stage,select,bu
 #find:focus-visible{outline:2px solid #3bb9ac;outline-offset:2px}
 #find::placeholder{color:inherit;opacity:.72}
 #matches{font-size:14px;font-variant-numeric:tabular-nums}
+
+#scrub{width:100%;margin:0;cursor:pointer}
+.transport{padding:8px 18px 12px}
+.transport .row{justify-content:space-between;font-size:13px}
+#rate{padding:4px 6px;display:inline-block;margin:0}
 </style>
 <header><div class="row logo"><span class="mark"></span>EdgeFlow</div><nav><button>Gesture guide</button><button>Profile editor</button><button>All settings</button></nav><span class="muted">Windows · Precision Touchpad</span></header>
 <main>
@@ -26,6 +31,7 @@ body{background:#151f2b;color:#f0f7fa}header,article,aside,.box,.stage,select,bu
 <g id="zone"></g><g id="paths"></g><g id="dots"></g></svg>
 <div class="track"><i></i></div></div>
 <div class="action"><div class="label" id="method"></div><p id="tip"></p></div>
+<div class="transport"><input aria-label="Gesture playback position" id="scrub" type="range" min="0" max="4799" value="0"><div class="row"><small>← → Browse · Space to pause · / Search</small><label>Speed <select id="rate"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div></div>
 <footer><div class="row"><button id="play">Ⅱ Pause</button><button id="replay">↻ Replay</button></div><div class="row"><button id="prev" aria-label="Previous gesture">←</button><small id="count"></small><button id="next" class="primary">Next →</button></div></footer>
 </article></div></div></section>
 <section hidden><h1>Profile editor</h1><p>Edit a copy of your setup. To apply it, download the profile and choose <b>Import</b> in EdgeFlow.</p>
@@ -142,7 +148,22 @@ $('#replay').onclick=()=>{playing=true;pick(idx)}
 $('#play').onclick=()=>{playing=!playing;controls()}
 $('#tour').onclick=()=>{tour=!tour;if(tour){playing=true;pick(0)}controls()}
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>(1-Math.cos(Math.PI*clamp(x)))/2
+$('#scrub').oninput=e=>{
+ playing=false; tour=false; elapsed=Number(e.target.value)
+ draw(elapsed/4800); controls()
+}
+document.addEventListener('keydown',e=>{
+ if(page!==0||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.isComposing)return
+ if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.isContentEditable)return
+ if(e.key==='/')$('#find').focus()
+ else if(!lessons.length)return
+ else if(e.key==='ArrowLeft'||e.key==='ArrowRight')pick(idx+(e.key==='ArrowRight'?1:-1))
+ else if(e.key===' '&&e.target.tagName!=='BUTTON'){if(!e.repeat)$('#play').click()}
+ else return
+ e.preventDefault()
+})
 function draw(t){
+ $('#scrub').value=Math.round(t*4800)
  const a=lessons[idx],g=a.gesture,corner=/^[tb][lr]/.test(g),tap=g.endsWith('t')&&g.length===2,edge=['L','R','T','B','split','press'].includes(g)
  let u=ease((t-.18)/.52),phase=t<.18?'Place fingers':t<.73?'Move together':'Lift to finish',dots='',paths='',zone='',alpha=1-clamp((t-.79)*7),res=a.result
  function area(x,y,w,h){zone='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="#20b99b" opacity=".36"/>'}
@@ -198,7 +219,7 @@ function draw(t){
 }
 let guidePending=false
 function scheduleGuide(){if(lessons.length&&!guidePending&&playing&&page===0&&!document.hidden){guidePending=true;requestAnimationFrame(loop)}}
-function loop(now){guidePending=false;let dt=now-last;if(dt>32){last=now;if(lessons.length&&playing&&page===0&&!document.hidden){elapsed+=Math.min(dt,100);if(elapsed>=4800){elapsed=0;if(tour){if(idx===lessons.length-1){tour=false;playing=false;elapsed=4100;controls()}else pick(idx+1)}}draw(elapsed/4800)}}scheduleGuide()}
+function loop(now){guidePending=false;let dt=now-last;if(dt>32){last=now;if(lessons.length&&playing&&page===0&&!document.hidden){elapsed+=Math.min(dt,100)*Number($("#rate").value);if(elapsed>=4800){elapsed=0;if(tour){if(idx===lessons.length-1){tour=false;playing=false;elapsed=4100;controls()}else pick(idx+1)}}draw(elapsed/4800)}}scheduleGuide()}
 filterLessons()
 let profile={"enabled":true,"activation":"slideIn","speed":"medium","edgeDepth":0.1,"cornerSize":0.15,"entryStrip":0.04,"sections":{"left":{"slide":"volume","clicks":[],"holdModifiers":false},"right":{"slide":"brightness","clicks":[],"holdModifiers":false},"top":{"slide":"tabs","clicks":[],"holdModifiers":false},"bottom":{"slide":"scroll","clicks":[],"holdModifiers":false,"reverse":true,"momentum":false},"topLeft":{"slide":"off","clicks":[{"do":"showDesktop"},{"do":"keys","value":"Ctrl+="},{"do":"keys","value":"Ctrl+0"}],"holdModifiers":false,"needsClick":false,"longPress":{"do":"keys","value":"Win+T"}},"topRight":{"slide":"off","clicks":[{"do":"taskView"},{"do":"notifications"}],"holdModifiers":false,"needsClick":false,"longPress":{"do":"keys","value":"Win+W"}},"bottomLeft":{"slide":"off","clicks":[{"do":"lock"}],"holdModifiers":false},"bottomRight":{"slide":"off","clicks":[{"do":"playPause"},{"do":"nextTrack"},{"do":"prevTrack"}],"holdModifiers":false,"longPress":{"do":"keys","value":"Win+A"}},"fourFingerPinch":{"clicks":[{"value":"Ctrl+Esc","do":"keys"}],"longPress":{"do":"taskView"}},"fourFingerSpread":{"clicks":[{"do":"showDesktop"}]},"fiveFingerLeftRight":{"slide":"tabs"},"fiveFingerUpDown":{"slide":"actions","clicks":[{"do":"keys","value":"Ctrl+Esc"},{"do":"keys","value":"Win+S"}]},"fiveFingerTap":{"clicks":[{"do":"keys","value":"Win+A"}]}},"threeFingerDrag":true,"edgePdfRotation":true,"apps":[{"app":"chrome","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}},{"app":"msedge","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}},{"app":"firefox","sections":{"fiveFingerUpDown":{"slide":"custom","forward":"Alt+Left","back":"Alt+Right"}}}]}
 const slides={off:'Nothing',volume:'Volume',brightness:'Brightness',tabs:'Switch windows',scroll:'Scroll',seek:'Seek media',zoom:'Zoom',tracks:'Change tracks',desktops:'Switch desktops'}

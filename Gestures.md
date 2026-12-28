@@ -2,7 +2,7 @@
 
 [Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip) or follow the [three-finger drag setup](README.md#how-to-set-up-three-finger-drag-on-windows).
 
-Run **EdgeFlow.exe** and choose **Gesture Guide**. Search by action or finger count, then choose **Watch matches**. Clear the search to **Watch all** 46 demos. You can also [read the gesture reference](Gesture-reference.md). The guide illustrates the original combined profile. Your live settings remain in the native app.
+Run **EdgeFlow.exe** and choose **Gesture Guide**. Search by action or finger count, then choose **Watch matches**. Clear the search to **Watch all** 46 demos. Use **Speed** to slow playback to 0.5× or 0.75×, or speed it up to 1.5×. Drag the timeline to pause on any frame. Outside input fields, use **←** and **→** to browse, **/** to search, and **Space** on the page background to play or pause. [Preview gestures online](https://tonymounir.github.io/EdgeFlow/gestures.html) or [read the gesture reference](Gesture-reference.md). The guide illustrates the original combined profile. Your live settings remain in the native app.
 
 Choose a profile, then select a zone or gesture on the touchpad map. Edit its action on the right. Changes save automatically. Open Settings to change slide speed, zone sizes, startup, full-screen behavior or click requirements. Select Back to editor to return.
 

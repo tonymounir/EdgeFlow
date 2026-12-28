@@ -2,7 +2,7 @@
 
 EdgeFlow is a free, open-source Windows Precision Touchpad utility. Use Mac-style three-finger drag to move windows, slide along the touchpad edges to change volume and screen brightness, or assign shortcuts to individual apps.
 
-**[Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip)** · [Release notes and SHA-256 checksums](https://github.com/tonymounir/EdgeFlow/releases) · [Touchpad gesture guide](Gestures.md)
+**[Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip)** · [Release notes and SHA-256 checksums](https://github.com/tonymounir/EdgeFlow/releases) · [Try the interactive demos](https://tonymounir.github.io/EdgeFlow/) · [Gesture setup](Gestures.md)
 
 Developed and maintained by [Tony Mounir](https://github.com/tonymounir).
 
@@ -13,7 +13,7 @@ Developed and maintained by [Tony Mounir](https://github.com/tonymounir).
 3. In EdgeFlow, select either movement cell in the **3 fingers** row and enable **Three-finger drag in all apps**.
 4. Place the pointer over a window’s title bar and move three fingers together to drag it. Try the same gesture over text to select it.
 
-Close the dashboard to keep gestures running in the system tray. Launch EdgeFlow again to reopen it. Open **Gesture Guide** and search for an action like “brightness” or a finger count like “three fingers”. Select **Watch matches** to play just those examples.
+Close the dashboard to keep gestures running in the system tray. Launch EdgeFlow again to reopen it. Open **Gesture Guide** and search for an action like “brightness” or a finger count like “three fingers”. Select **Watch matches** to play just those examples. Use the speed selector or drag the playback slider to inspect each movement.
 
 [Browse all 46 gestures](Gesture-reference.md) · [Drag and drop](Gesture-reference.md#drag-and-drop) · [Browser history](Gesture-reference.md#browser-history) · [Media controls](Gesture-reference.md#play-or-pause) · [Split an edge](Gesture-reference.md#split-an-edge)
 
@@ -74,6 +74,10 @@ Copy-Item target/release/edgeflow.exe EdgeFlow.exe
 ```
 
 The Windows release includes the embedded guide. The inherited Linux source is outside the scope of this Windows release and does not include the Windows dashboard or Windows action restrictions.
+
+## Update the website
+
+Run `node tools/build-site.cjs` from the repository root after changing the app version or lessons. Commit the regenerated `docs/` files for GitHub Pages. The site reuses the desktop guide’s lesson definitions and animation renderer.
 
 ## License
 
