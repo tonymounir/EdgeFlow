@@ -1,5 +1,7 @@
 # EdgeFlow
 
+Developed and maintained by [@tonymounir](https://github.com/tonymounir).
+
 Customize a Windows Precision Touchpad with edge controls, corner actions and multi-finger gestures. EdgeFlow runs in the system tray and includes a native Windows dashboard with live touch feedback.
 
 **[Download EdgeFlow for Windows x64](https://github.com/tonymounir/EdgeFlow/releases/latest/download/EdgeFlow-Windows-x64.zip)** · [All releases and checksums](https://github.com/tonymounir/EdgeFlow/releases) · [Gesture guide](Gestures.md)
