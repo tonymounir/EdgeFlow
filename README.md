@@ -1,6 +1,6 @@
 # EdgeFlow
 
-Developed and maintained by [@tonymounir](https://github.com/tonymounir).
+Developed and maintained by [Tony Mounir](https://github.com/tonymounir).
 
 Customize a Windows Precision Touchpad with edge controls, corner actions and multi-finger gestures. EdgeFlow runs in the system tray and includes a native Windows dashboard with live touch feedback.
 
@@ -44,6 +44,6 @@ Copy-Item target/release/edgeflow.exe EdgeFlow.exe
 
 The Windows release includes the embedded guide. The inherited Linux source is outside the scope of this Windows release and does not include the Windows dashboard or Windows action restrictions.
 
-## Credits and license
+## License
 
-EdgeFlow builds on open-source touchpad software by [arxhr007](https://github.com/arxhr007) and contributors. Distributed under the [MIT license](LICENSE).
+EdgeFlow is developed and maintained by **Tony Mounir** and distributed under the [MIT License](LICENSE).
