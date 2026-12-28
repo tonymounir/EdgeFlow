@@ -79,3 +79,15 @@ footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-betw
 #tour video{display:block;width:100%;height:auto;border-radius:18px;background:#08151d;border:1px solid var(--line)}
 #tour ul{padding-left:20px}
 @media(max-width:800px){#tour{display:block}nav{flex-wrap:wrap}}
+#tour .film{min-width:0}
+#tour .film .line{flex-wrap:wrap;margin:10px 0}
+#chapter-title{font-weight:650}
+.chapters{display:grid;gap:5px}
+.chapters a{display:flex;gap:16px;align-items:center;text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:11px;color:var(--muted)}
+.chapters time,.tour-notes a{font-variant-numeric:tabular-nums;color:var(--mint)}
+.chapters a:hover,.chapters a[aria-current]{background:#17413e;color:white;border-color:var(--mint)}
+.chapters a[aria-current]::after{content:"";margin-left:auto;background:var(--mint);width:8px;height:8px;border-radius:50%}
+.tour-notes{grid-column:1/-1;margin-top:18px}
+.tour-notes summary{cursor:pointer;color:var(--mint)}
+.tour-notes p{max-width:95ch}
+@media(max-width:800px){.chapters a{padding:8px 12px}.film{margin-bottom:14px}}
