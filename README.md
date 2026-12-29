@@ -2,7 +2,7 @@
 
 EdgeFlow is a free, open-source Windows Precision Touchpad utility. Use Mac-style three-finger drag to move windows, slide along the touchpad edges to change volume and screen brightness, or assign shortcuts to individual apps.
 
-[![Watch the 38-second EdgeFlow tour with the Windows touchpad dashboard](docs/media/tour.gif)](https://tonymounir.github.io/EdgeFlow/#tour)
+[![Watch the 38-second EdgeFlow tour with the Windows touchpad dashboard](docs/media/edgeflow-preview.gif)](https://tonymounir.github.io/EdgeFlow/#tour)
 
 **[▶ Watch with sound · 38 seconds](https://tonymounir.github.io/EdgeFlow/#tour)** · [Try all 46 interactive demos](https://tonymounir.github.io/EdgeFlow/gestures.html)
 
